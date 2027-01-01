@@ -1,0 +1,53 @@
+name: Update public site
+
+# Runs each time the theme changes, for example when the Shopify editor saves.
+on:
+  push:
+    branches: [shopify-theme]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the theme
+        uses: actions/checkout@v4
+        with:
+          ref: shopify-theme
+          path: theme
+      - name: Get the current site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the site
+        run: |
+          npm ci --prefix theme/site-builder --no-audit --no-fund
+          node theme/site-builder/build.js theme site https://codedbyira.github.io/
+      - name: Publish
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed on the public site."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update site from Shopify theme"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
