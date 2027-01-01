@@ -416,39 +416,32 @@
     wake();
   };
 
-  /* A small sun follows the mouse. The normal pointer stays visible. */
-  const initCursor = (header) => {
-    if (!canMove() || !hasMouse.matches || window.Shopify?.designMode || document.querySelector('.sp-cursor')) return;
+  /* The sun is the mouse pointer. The normal arrow is hidden only while the sun is showing. */
+  const initCursor = () => {
+    if (!canMove() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.Shopify?.designMode || document.querySelector('.sp-cursor')) return;
     const sun = document.createElement('div');
     sun.className = 'sp-cursor';
     sun.setAttribute('aria-hidden', 'true');
-    sun.innerHTML = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="11" fill="currentColor"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/></g></svg>';
+    const rays = '<path d="M32 5v9M32 50v9M5 32h9M50 32h9M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>';
+    sun.innerHTML = `<svg viewBox="0 0 64 64"><g stroke="#fffaf4" stroke-width="10" stroke-linecap="round" fill="#fffaf4">${rays}<circle cx="32" cy="32" r="11"/></g><g stroke="currentColor" stroke-width="5" stroke-linecap="round">${rays}</g><circle cx="32" cy="32" r="12" fill="currentColor"/></svg>`;
     document.body.append(sun);
-    let x = 0, y = 0, toX = 0, toY = 0, running = false;
-    const follow = () => {
-      x += (toX - x) * 0.16;
-      y += (toY - y) * 0.16;
-      sun.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      if (Math.abs(toX - x) + Math.abs(toY - y) > 0.3) requestAnimationFrame(follow);
-      else running = false;
+    const page = document.documentElement;
+    const hide = () => {
+      sun.classList.remove('is-on');
+      page.classList.remove('sp-sun-pointer');
     };
     document.addEventListener('pointermove', (event) => {
-      toX = event.clientX + 20;
-      toY = event.clientY + 22;
-      if (!sun.classList.contains('is-on')) {
-        x = toX;
-        y = toY;
-        sun.classList.add('is-on');
-      }
-      const card = event.target.closest?.('.sp-card');
-      sun.classList.toggle('is-card', Boolean(card));
-      sun.classList.toggle('is-link', !card && Boolean(event.target.closest?.('a, button')));
-      if (!running) {
-        running = true;
-        requestAnimationFrame(follow);
-      }
+      /* Touch, and fields where people type, keep their own pointer */
+      if (event.pointerType !== 'mouse' || event.target.closest?.('input, textarea, select, iframe')) return hide();
+      sun.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+      sun.classList.add('is-on');
+      page.classList.add('sp-sun-pointer');
+      sun.classList.toggle('is-link', Boolean(event.target.closest?.('a, button')));
     }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => sun.classList.remove('is-on'));
+    document.addEventListener('pointerdown', () => sun.classList.add('is-down'));
+    document.addEventListener('pointerup', () => sun.classList.remove('is-down'));
+    page.addEventListener('pointerleave', hide);
+    window.addEventListener('blur', hide);
   };
 
   /* AI section: a living network of dots. Draws only while it is on screen. */
