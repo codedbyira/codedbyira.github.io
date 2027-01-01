@@ -362,7 +362,8 @@
         "project_8"
       ],
       "settings": {
-        "link": "/#contact"
+        "link": "/#contact",
+        "heading": "My projects"
       }
     },
     "services": {
