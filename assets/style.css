@@ -501,13 +501,10 @@ button { font: inherit; }
   .sp-motion .sp-nav a:hover .sp-roll > span { transform: translateY(-105%) rotate(-8deg); }
   .sp-motion .sp-nav a:hover .sp-roll::after { transform: none; }
 
-  /* Moving text: the band springs up and straightens, the word under the mouse pops out */
-  .sp-motion .sp-marquee__band { transition: scale 0.55s cubic-bezier(0.2, 1.7, 0.4, 1), rotate 0.55s cubic-bezier(0.2, 1.7, 0.4, 1), box-shadow 0.4s; }
-  .sp-motion .sp-marquee__band:hover { scale: 1.5; rotate: 1deg; box-shadow: 0 18px 44px rgba(150, 50, 15, 0.38); }
-  .sp-motion .sp-marquee__set li { transition: scale 0.4s cubic-bezier(0.2, 1.9, 0.4, 1), color 0.25s, opacity 0.25s; }
-  .sp-motion .sp-marquee__band:hover li { opacity: 0.55; }
-  .sp-motion .sp-marquee__band li:hover { opacity: 1; scale: 1.11; color: #ffe3b8; }
-  .sp-motion .sp-marquee__band:hover svg { animation: sp-spin 2.5s linear infinite; }
+  /* Moving text: only the word under the mouse grows a little */
+  .sp-motion .sp-marquee__set li { transition: scale 0.4s cubic-bezier(0.2, 1.7, 0.4, 1), color 0.25s; }
+  .sp-motion .sp-marquee__set li:hover { scale: 1.12; color: #ffe3b8; }
+  .sp-motion .sp-marquee__set li:hover svg { animation: sp-spin 2.5s linear infinite; }
 
   /* Buttons: color floods in from where the mouse enters, and the button leans toward it */
   .sp-motion .sp-btn { position: relative; overflow: hidden; isolation: isolate; translate: var(--mgx, 0) var(--mgy, 0); transition: translate 0.35s cubic-bezier(0.2, 1.4, 0.4, 1), transform 0.2s, box-shadow 0.2s, color 0.25s, scale 0.15s; }
