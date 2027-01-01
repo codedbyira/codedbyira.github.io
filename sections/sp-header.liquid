@@ -1,0 +1,292 @@
+{%- assign s = section.settings -%}
+{%- assign logo = s.logo | default: settings.logo -%}
+{%- if s.sticky -%}
+  {% style %}#shopify-section-{{ section.id }} { position: sticky; top: 0; z-index: 20; }{% endstyle %}
+{%- else -%}
+  {% style %}#shopify-section-{{ section.id }} { position: relative; z-index: 20; }{% endstyle %}
+{%- endif -%}
+{%- if s.intro and request.path == '/' -%}
+  {%- unless request.design_mode -%}
+    <div class="sp-intro" aria-hidden="true">
+      <span class="sp-intro__sun">{% render 'sp-icon', name: 'sun-logo' %}</span>
+      <span class="sp-intro__name">{{ s.logo_text | default: shop.name | escape }}</span>
+    </div>
+    <script>
+      (() => {
+        const intro = document.querySelector('.sp-intro');
+        let seen = false;
+        try { seen = sessionStorage.getItem('sp-intro'); sessionStorage.setItem('sp-intro', '1'); } catch (e) {}
+        if (seen || !document.body.classList.contains('sp-motion')) intro.remove();
+        else document.documentElement.classList.add('sp-has-intro');
+      })();
+    </script>
+  {%- endunless -%}
+{%- endif -%}
+<header class="sp sp-header section-header"{% if s.cursor %} data-sp-cursor{% endif %} style="--logo-w:{{ s.logo_width }}px;{% if s.background != blank %}--sp-header-bg:{{ s.background }};{% endif %}">
+  <div class="sp-wrap sp-header__row">
+    <a class="sp-logo" href="{{ routes.root_url }}"{% if logo != blank %} aria-label="{{ shop.name | escape }}"{% endif %}>
+      {%- if logo != blank -%}
+        {%- assign logo_2x = s.logo_width | times: 2 -%}
+        {{ logo | image_url: width: logo_2x | image_tag: loading: 'eager', alt: shop.name }}
+      {%- else -%}
+        {%- if s.show_sun -%}<span class="sp-logo__mark">{% render 'sp-icon', name: 'sun-logo' %}</span>{%- endif -%}
+        <span class="sp-logo__text">{{ s.logo_text | default: shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+    <nav class="sp-nav" aria-label="Main">
+      <ul>
+      {%- if s.menu != blank and s.menu.links.size > 0 -%}
+        {%- for link in s.menu.links -%}
+          <li>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}><span class="sp-roll" data-text="{{ link.title | escape }}"><span>{{ link.title | escape }}</span></span></a>
+            {%- if link.links != blank -%}
+              <ul class="sp-nav__sub">
+                {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {%- assign link_url = block.settings.link | append: '' -%}
+          <li {{ block.shopify_attributes }}><a href="{{ block.settings.link | default: '#' }}"{% if link_url == request.path %} aria-current="page"{% endif %}><span class="sp-roll" data-text="{{ block.settings.label | escape }}"><span>{{ block.settings.label | escape }}</span></span></a></li>
+        {%- endfor -%}
+      {%- endif -%}
+      </ul>
+    </nav>
+    <div class="sp-header__tools">
+      {%- if s.show_search -%}<a class="sp-iconbtn" href="{{ routes.search_url }}" aria-label="Search">{% render 'sp-icon', name: 'search' %}</a>{%- endif -%}
+      {%- if s.show_account and shop.customer_accounts_enabled -%}<a class="sp-iconbtn" href="{{ routes.account_url }}" aria-label="Account">{% render 'sp-icon', name: 'user' %}</a>{%- endif -%}
+      <a class="sp-iconbtn" id="cart-icon-bubble" href="{{ routes.cart_url }}"{% unless s.show_cart %} style="display:none"{% endunless %}>{% render 'sp-cart-icon' %}</a>
+      {%- if s.button_label != blank -%}<a class="sp-btn sp-btn--fill sp-btn--sm sp-header__cta" href="{{ s.button_link | default: '#' }}">{{ s.button_label | escape }} {% render 'sp-icon', name: 'arrow' %}</a>{%- endif -%}
+      <button class="sp-iconbtn sp-burger" type="button" aria-expanded="false" aria-controls="SpDrawer-{{ section.id }}" aria-label="Menu">
+        <span class="sp-burger__bars">{% render 'sp-icon', name: 'menu' %}</span><span class="sp-burger__x">{% render 'sp-icon', name: 'close' %}</span>
+      </button>
+    </div>
+  </div>
+  <div class="sp-drawer" id="SpDrawer-{{ section.id }}" hidden>
+    <ul>
+      {%- if s.menu != blank and s.menu.links.size > 0 -%}
+        {%- for link in s.menu.links -%}
+          <li>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}><span class="sp-roll" data-text="{{ link.title | escape }}"><span>{{ link.title | escape }}</span></span></a>
+            {%- if link.links != blank -%}
+              <ul class="sp-drawer__sub">
+                {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {%- assign link_url = block.settings.link | append: '' -%}
+          <li><a href="{{ block.settings.link | default: '#' }}"{% if link_url == request.path %} aria-current="page"{% endif %}><span class="sp-roll" data-text="{{ block.settings.label | escape }}"><span>{{ block.settings.label | escape }}</span></span></a></li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    {%- if s.button_label != blank -%}<a class="sp-btn sp-btn--fill" href="{{ s.button_link | default: '#' }}">{{ s.button_label | escape }} {% render 'sp-icon', name: 'arrow' %}</a>{%- endif -%}
+  </div>
+  {%- if s.progress -%}<span class="sp-progress" aria-hidden="true"><span class="sp-progress__bar"></span><span class="sp-progress__sun">{% render 'sp-icon', name: 'sun-logo' %}</span></span>{%- endif -%}
+</header>
+
+{% schema %}
+{
+  "name": "Solar header",
+  "tag": "div",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image",
+      "info": "When empty, the sun and logo text are shown"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 60,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "Ira Gohel"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sun",
+      "label": "Show sun icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Shopify menu",
+      "info": "Optional. When chosen, it replaces the link blocks"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Hire me"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Keep header visible while scrolling",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "header",
+      "content": "Animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "intro",
+      "label": "Opening screen with the sun",
+      "default": true,
+      "info": "Shown once per visit, on the home page. Not shown in the editor"
+    },
+    {
+      "type": "checkbox",
+      "id": "progress",
+      "label": "Sun that rolls along the top while scrolling",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "cursor",
+      "label": "Orange sun as the mouse pointer",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menu link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Solar header",
+      "blocks": [
+        {
+          "type": "link",
+          "settings": {
+            "label": "Home",
+            "link": "/"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "About",
+            "link": "/#about"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "AI",
+            "link": "/#ai"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Work",
+            "link": "/#work"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Services",
+            "link": "/#services"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Experience",
+            "link": "/#experience"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Contact",
+            "link": "/#contact"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
