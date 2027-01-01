@@ -1,0 +1,360 @@
+{%- assign s = section.settings -%}
+<section{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %} class="sp sp-works" style="--pt:{{ s.pt }}px;--pb:{{ s.pb }}px;--ptm:{{ s.ptm }}px;--pbm:{{ s.pbm }}px;{% if s.panel_color != blank %}--sp-panel-local:{{ s.panel_color }};{% endif %}{% if s.heading_color != blank %}--sp-section-heading:{{ s.heading_color }};{% endif %}">
+  <div class="sp-wrap">
+    <div class="sp-panel" data-sp-reveal>
+      <div class="sp-titlebar">
+        {%- if s.heading != blank -%}<h2 class="sp-h2">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.link_label != blank -%}<a class="sp-textlink" href="{{ s.link | default: '#' }}">{{ s.link_label | escape }} {% render 'sp-icon', name: 'arrow' %}</a>{%- endif -%}
+      </div>
+      <div class="sp-works__grid{% if s.mobile == 'swipe' %} sp-works__grid--swipe{% endif %}" style="--cols:{{ s.columns }};--cols-m:{% if s.mobile == 'two' %}2{% else %}1{% endif %}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            assign n = forloop.index0 | modulo: 4 | plus: 1
+            assign art = 'sp-work-' | append: n | append: '.svg'
+            if b.asset != blank
+              assign art = b.asset
+            endif
+            assign external = false
+            if b.link contains '://'
+              assign external = true
+            endif
+            assign tag = 'div'
+            if b.link != blank
+              assign tag = 'a'
+            endif
+          -%}
+          <div class="sp-proj" {{ block.shopify_attributes }}>
+          <{{ tag }} class="sp-card"{% if b.link != blank %} href="{{ b.link }}"{% if external %} target="_blank" rel="noopener"{% endif %}{% endif %} style="{% if b.bg != blank %}--card-bg:{{ b.bg }};{% endif %}{% if b.title_color != blank %}--card-title:{{ b.title_color }};{% endif %}{% if b.text_color != blank %}--card-text:{{ b.text_color }};{% endif %}">
+            {%- if b.image != blank -%}
+              {%- assign img_class = 'sp-card__img' -%}
+              {%- if b.fit == 'bottom' -%}{%- assign img_class = 'sp-card__img sp-card__img--bottom' -%}{%- endif -%}
+              {{ b.image | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 1080px) 25vw, (min-width: 600px) 45vw, 90vw', loading: 'lazy', class: img_class }}
+            {%- else -%}
+              <img class="sp-card__img" src="{{ art | asset_url }}" alt="" width="600" height="800" loading="lazy">
+            {%- endif -%}
+            <div class="sp-card__body">
+              {%- if b.category != blank -%}<p class="sp-card__cat">{{ b.category | escape }}</p>{%- endif -%}
+              {%- if b.title != blank -%}<h3 class="sp-card__title">{{ b.title | escape }}</h3>{%- endif -%}
+              {%- if b.subtitle != blank -%}<p class="sp-card__sub">{{ b.subtitle | escape }}</p>{%- endif -%}
+            </div>
+            {%- if b.link != blank -%}<span class="sp-card__go">{% if s.view_label != blank %}<span class="sp-card__golabel" aria-hidden="true">{{ s.view_label | escape }}</span>{% endif %}{% render 'sp-icon', name: 'arrow-up' %}</span>{%- endif -%}
+          </{{ tag }}>
+          {%- if b.text != blank -%}<div class="sp-proj__text">{{ b.text }}</div>{%- endif -%}
+          {%- if b.link != blank and s.view_label != blank -%}<a class="sp-textlink sp-proj__link" href="{{ b.link }}"{% if external %} target="_blank" rel="noopener"{% endif %} aria-label="{{ s.view_label | escape }}: {{ b.title | escape }}">{{ s.view_label | escape }} {% render 'sp-icon', name: 'arrow-up' %}</a>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solar works",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Selected works"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Start your project"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "view_label",
+      "label": "Project link label",
+      "default": "View live"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile",
+      "label": "Mobile layout",
+      "options": [
+        {
+          "value": "swipe",
+          "label": "Swipe sideways"
+        },
+        {
+          "value": "one",
+          "label": "One per row"
+        },
+        {
+          "value": "two",
+          "label": "Two per row"
+        }
+      ],
+      "default": "swipe"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Menu anchor",
+      "default": "work",
+      "info": "Menu links to this section use # and this word, for example #work"
+    },
+    {
+      "type": "header",
+      "content": "Colors (empty = theme colors)"
+    },
+    {
+      "type": "color",
+      "id": "panel_color",
+      "label": "Panel background"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top space, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom space, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "ptm",
+      "label": "Top space, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "pbm",
+      "label": "Bottom space, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Project",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Portrait, 900 x 1200px works best"
+        },
+        {
+          "type": "select",
+          "id": "fit",
+          "label": "Image position",
+          "options": [
+            {
+              "value": "full",
+              "label": "Fill the card"
+            },
+            {
+              "value": "bottom",
+              "label": "Lower part, below the text"
+            }
+          ],
+          "default": "full"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category",
+          "default": "Branding"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Project"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Short description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Product, collection, page or any address"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description below the card"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Built-in picture",
+          "info": "File name from the theme. Used only when no image is chosen above"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Card color",
+          "default": "#FCDCC4"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title color"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Solar works",
+      "blocks": [
+        {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "Mezlan",
+            "subtitle": "Men's luxury footwear, USA",
+            "bg": "#FCDCC4",
+            "link": "https://www.mezlan.com",
+            "asset": "ira-work-mezlan.webp",
+            "text": "<ul><li>Designed responsive product listing and detail pages for a premium men's shoe brand with international shipping.</li><li>Built custom theme sections for collection filtering and a multi-currency country switcher.</li></ul>"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "Mezlan Warehouse",
+            "subtitle": "Designer shoe outlet, USA",
+            "bg": "#FFDCD8",
+            "link": "https://www.mezlanwarehouse.com",
+            "asset": "ira-work-mezlan-warehouse.webp",
+            "text": "<ul><li>Designed a sale-focused outlet version of the Mezlan brand with a UI adapted for discount browsing.</li><li>Optimized cart and checkout flows for higher conversion on clearance products.</li></ul>"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "Office Complete",
+            "subtitle": "B2B office furniture, UK",
+            "bg": "#FFD08A",
+            "link": "https://officecomplete.co.uk",
+            "asset": "ira-work-office-complete.webp",
+            "text": "<ul><li>Designed a multi-category store for a UK office supplies retailer with VAT-clear pricing.</li><li>Built intuitive navigation for a large catalog of breakout, meeting room and desk furniture.</li></ul>"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "By Johnny",
+            "subtitle": "Women's fashion, Australia",
+            "bg": "#FFE0DC",
+            "link": "https://byjohnny.com.au/",
+            "asset": "ira-work-by-johnny.webp",
+            "text": "<ul><li>Designed collection pages and product cards for an Australian women's fashion brand with an editorial visual language.</li><li>Built mobile-first navigation and responsive category filtering for a large seasonal catalog.</li></ul>"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "Marley Legacy",
+            "subtitle": "Lifestyle accessories, Canada",
+            "bg": "#FFDCD8",
+            "link": "https://marleylegacy.com/",
+            "asset": "ira-work-marley-legacy.webp",
+            "text": "<ul><li>Designed an age-gated shopping experience with premium product presentation and launch promotion UI.</li><li>Implemented discount banner components and optimized the mobile checkout flow.</li></ul>"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "WordPress",
+            "title": "MOX London",
+            "subtitle": "Creative agency, UK",
+            "bg": "#FCDCC4",
+            "link": "https://mox.staging.project-progress.net/home-page/",
+            "asset": "ira-work-mox.webp",
+            "text": "<ul><li>Designed a bold editorial homepage with a full-screen video showreel for a London creative practice.</li><li>Built custom WordPress layouts with a mobile-first, performance-focused approach.</li></ul>"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "Wix",
+            "title": "CEA",
+            "subtitle": "Construction Employers’ Association, USA",
+            "bg": "#FFD08A",
+            "link": "https://www.cea-ca.org/",
+            "asset": "ira-work-cea.webp",
+            "text": "<ul><li>Designed a multi-page informational site for a California construction industry association.</li><li>Structured content covering leadership, labor relations and member services.</li></ul>"
+          }
+        },
+        {
+          "type": "project",
+          "settings": {
+            "category": "Wix",
+            "title": "Yocan Canada",
+            "subtitle": "Vaporizer store, Canada",
+            "bg": "#FFE0DC",
+            "link": "https://www.yocanonline.ca/",
+            "asset": "ira-work-yocan.webp",
+            "text": "<ul><li>Designed product catalog pages for a brand with several sub-brand categories (Yocan Black, Red).</li><li>Created responsive Wix layouts for new arrivals and category navigation with a clean visual hierarchy.</li></ul>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,122 @@
+{%- assign s = section.settings -%}
+<div class="sp sp-marquee" style="--pt:{{ s.pt }}px;--pb:{{ s.pb }}px;--ptm:{{ s.pt }}px;--pbm:{{ s.pb }}px;--mq-time:{{ s.speed }}s;{% if s.bg != blank %}--mq-bg:{{ s.bg }};{% endif %}{% if s.color != blank %}--mq-text:{{ s.color }};{% endif %}">
+  <div class="sp-marquee__band">
+    {%- for copy in (1..4) -%}
+      <ul class="sp-marquee__set"{% if copy > 1 %} aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}<li class="sp-display"{% if copy == 1 %} {{ block.shopify_attributes }}{% endif %}>{{ block.settings.text | escape }}{% render 'sp-icon', name: 'star8' %}</li>{%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Solar moving text",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per round (higher is slower)",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Band color"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Text color"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top space",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Your text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Solar moving text",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "text": "Shopify Developer"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Custom Themes"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Custom Sections"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Responsive Design"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Figma to Shopify"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "AI-Powered Workflow"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "WordPress & Wix"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

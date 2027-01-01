@@ -1,0 +1,299 @@
+{%- assign s = section.settings -%}
+<section{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %} class="sp sp-about" style="--pt:{{ s.pt }}px;--pb:{{ s.pb }}px;--ptm:{{ s.ptm }}px;--pbm:{{ s.pbm }}px;{% if s.panel_color != blank %}--sp-panel-local:{{ s.panel_color }};{% endif %}{% if s.heading_color != blank %}--sp-section-heading:{{ s.heading_color }};{% endif %}">
+  <div class="sp-wrap">
+    <div class="sp-panel sp-about__grid" data-sp-reveal>
+      <div class="sp-about__img">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1200 | image_tag: widths: '400, 700, 1000, 1200', sizes: '(min-width: 1080px) 33vw, 100vw', loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ 'sp-about.webp' | asset_url }}" alt="" width="1000" height="760" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div>
+        {%- if s.hi != blank -%}<h2 class="sp-about__hi">{{ s.hi | escape }}</h2>{%- endif -%}
+        {%- if s.role != blank -%}<h3 class="sp-about__role" style="color:var(--sp-section-heading,inherit)">{{ s.role | escape }}</h3>{%- endif -%}
+        {%- if s.text != blank -%}<div class="sp-about__text">{{ s.text }}</div>{%- endif -%}
+        {%- if s.sign != blank -%}<p class="sp-script sp-about__sign">{{ s.sign | escape }} {% render 'sp-icon', name: 'heart-line' %}</p>{%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="sp-about__list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><span class="sp-dot">{% render 'sp-icon', name: block.settings.icon %}</span>{{ block.settings.text | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solar about",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "hi",
+      "label": "Greeting",
+      "default": "Hi, I'm Ira."
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "Heading",
+      "default": "Shopify developer"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>I build Shopify themes and custom sections, and turn design concepts into production-ready stores with a strong focus on usability, responsiveness and performance. I also work with WordPress, Wix Studio and Figma.</p>"
+    },
+    {
+      "type": "text",
+      "id": "sign",
+      "label": "Signature",
+      "default": "Ira"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Menu anchor",
+      "default": "about",
+      "info": "Menu links to this section use # and this word, for example #about"
+    },
+    {
+      "type": "header",
+      "content": "Colors (empty = theme colors)"
+    },
+    {
+      "type": "color",
+      "id": "panel_color",
+      "label": "Panel background"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top space, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom space, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "ptm",
+      "label": "Top space, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pbm",
+      "label": "Bottom space, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "skill",
+      "name": "Skill",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "gear",
+              "label": "Gear"
+            },
+            {
+              "value": "browser",
+              "label": "Browser"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "box",
+              "label": "Box"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            },
+            {
+              "value": "monitor",
+              "label": "Monitor"
+            },
+            {
+              "value": "share",
+              "label": "Share"
+            },
+            {
+              "value": "bulb",
+              "label": "Light bulb"
+            },
+            {
+              "value": "pen",
+              "label": "Pen"
+            },
+            {
+              "value": "camera",
+              "label": "Camera"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "mail",
+              "label": "Email"
+            },
+            {
+              "value": "phone",
+              "label": "Phone call"
+            },
+            {
+              "value": "mobile",
+              "label": "Smartphone"
+            },
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "figma",
+              "label": "Figma"
+            },
+            {
+              "value": "school",
+              "label": "Graduation cap"
+            },
+            {
+              "value": "spark",
+              "label": "AI sparkle"
+            },
+            {
+              "value": "code",
+              "label": "Code"
+            },
+            {
+              "value": "check",
+              "label": "Check mark"
+            },
+            {
+              "value": "image",
+              "label": "Picture"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "pin",
+              "label": "Location pin"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "user",
+              "label": "Person"
+            }
+          ],
+          "default": "gear"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Brand Identity"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Solar about",
+      "blocks": [
+        {
+          "type": "skill",
+          "settings": {
+            "icon": "box",
+            "text": "Shopify Themes"
+          }
+        },
+        {
+          "type": "skill",
+          "settings": {
+            "icon": "pen",
+            "text": "Custom Sections"
+          }
+        },
+        {
+          "type": "skill",
+          "settings": {
+            "icon": "browser",
+            "text": "HTML, CSS, JavaScript"
+          }
+        },
+        {
+          "type": "skill",
+          "settings": {
+            "icon": "mobile",
+            "text": "Responsive Design"
+          }
+        },
+        {
+          "type": "skill",
+          "settings": {
+            "icon": "figma",
+            "text": "Figma to Shopify"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

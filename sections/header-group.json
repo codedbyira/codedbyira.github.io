@@ -1,0 +1,76 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "solar-header": {
+      "type": "sp-header",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Home",
+            "link": "/"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "About",
+            "link": "/#about"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "AI",
+            "link": "/#ai"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Work",
+            "link": "/#work"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Services",
+            "link": "/#services"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "label": "Experience",
+            "link": "/#experience"
+          }
+        },
+        "link_7": {
+          "type": "link",
+          "settings": {
+            "label": "Contact",
+            "link": "/#contact"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6",
+        "link_7"
+      ],
+      "settings": {
+        "button_link": "/#contact",
+        "show_cart": false
+      }
+    }
+  },
+  "order": [
+    "solar-header"
+  ]
+}

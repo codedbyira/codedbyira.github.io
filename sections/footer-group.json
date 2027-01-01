@@ -1,0 +1,15 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "solar-footer": {
+      "type": "sp-footer",
+      "settings": {
+        "copyright": "Ira Gohel"
+      }
+    }
+  },
+  "order": [
+    "solar-footer"
+  ]
+}

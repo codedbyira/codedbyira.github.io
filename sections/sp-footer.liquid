@@ -1,0 +1,88 @@
+{%- assign s = section.settings -%}
+<footer class="sp sp-footer" style="--pt:{{ s.pt }}px;--pb:{{ s.pb }}px;--ptm:{{ s.pt }}px;--pbm:{{ s.pb }}px;{% if s.background != blank %}--sp-footer-bg:{{ s.background }};{% endif %}">
+  <div class="sp-wrap">
+    <div class="sp-footer__row">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ s.copyright | default: shop.name | escape }}</p>
+      <ul class="sp-footer__links">
+        {%- for link in s.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+        {%- if s.show_policies -%}{%- for policy in shop.policies -%}{%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endif -%}{%- endfor -%}{%- endif -%}
+      </ul>
+      {%- if s.show_social -%}{{ 'component-list-social.css' | asset_url | stylesheet_tag }}{% render 'social-icons' %}{%- endif -%}
+      {%- if s.show_payment -%}<div class="sp-footer__pay">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</div>{%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Solar footer",
+  "tag": "div",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright name",
+      "info": "When empty, the store name is shown"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Show store policies",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social icons",
+      "default": false,
+      "info": "Links come from Theme settings > Social media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Solar footer"
+    }
+  ]
+}
+{% endschema %}

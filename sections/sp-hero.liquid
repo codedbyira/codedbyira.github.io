@@ -1,0 +1,265 @@
+{%- assign s = section.settings -%}
+<section{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %} class="sp sp-hero" style="--pt:{{ s.pt }}px;--pb:{{ s.pb }}px;--ptm:{{ s.ptm }}px;--pbm:{{ s.pbm }}px;{% if s.panel_color != blank %}--sp-panel-local:{{ s.panel_color }};{% endif %}{% if s.heading_color != blank %}--sp-section-heading:{{ s.heading_color }};{% endif %}--title-d:{{ s.title_size }}px;--title-m:{{ s.title_size_m }}px;--art-d:{{ s.art_height }}px;--art-m:{{ s.art_height_m }}px;{% if s.pink != blank %}--sp-pink:{{ s.pink }};{% endif %}{% if s.orange != blank %}--sp-orange:{{ s.orange }};{% endif %}">
+  {%- if s.show_deco -%}<span class="sp-deco sp-hero__blob">{% render 'sp-icon', name: 'blob' %}</span>{%- endif -%}
+  <div class="sp-wrap sp-hero__grid">
+    <div class="sp-hero__copy">
+      {%- if s.show_deco -%}<span class="sp-deco sp-hero__star2 sp-twinkle">{% render 'sp-icon', name: 'star8' %}</span>{%- endif -%}
+      {%- if s.eyebrow != blank -%}<p class="sp-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="sp-hero__title">
+        {%- if s.line1 != blank %}<span>{{ s.line1 | escape }}</span>{% endif %}
+        {%- if s.line2 != blank %} <span class="sp-hero__l2">{{ s.line2 | escape }}</span>{% endif %}
+        {%- if s.line3 != blank or s.script != blank %} <span class="sp-hero__l3">{{ s.line3 | escape }}{% if s.script != blank %} <span class="sp-script">{{ s.script | escape }}</span>{% endif %}</span>{% endif -%}
+      </h1>
+      {%- if s.text != blank -%}<p class="sp-hero__text">{{ s.text | escape | newline_to_br }}</p>{%- endif -%}
+      {%- if s.btn1 != blank or s.btn2 != blank -%}
+        <div class="sp-hero__btns">
+          {%- if s.btn1 != blank -%}<a class="sp-btn sp-btn--fill" href="{{ s.link1 | default: '#' }}">{{ s.btn1 | escape }} {% render 'sp-icon', name: 'arrow' %}</a>{%- endif -%}
+          {%- if s.btn2 != blank -%}<a class="sp-btn sp-btn--line" href="{{ s.link2 | default: '#' }}">{{ s.btn2 | escape }} {% render 'sp-icon', name: 'user' %}</a>{%- endif -%}
+          {%- if s.btn3 != blank and s.link3 != blank -%}<a class="sp-btn sp-btn--line" href="{{ s.link3 }}" target="_blank" rel="noopener">{{ s.btn3 | escape }} {% render 'sp-icon', name: 'download' %}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="sp-hero__art">
+      <span class="sp-hero__disc sp-hero__disc--pink"></span>
+      <span class="sp-hero__disc sp-hero__disc--orange"></span>
+      {%- if s.show_deco -%}<span class="sp-deco sp-hero__burst"><span class="sp-deco sp-spin" style="inset:0">{% render 'sp-icon', name: 'burst' %}</span></span>{%- endif -%}
+      <div class="sp-hero__img{% if s.image != blank and s.image_style == 'circle' %} sp-hero__img--circle{% endif %}">
+        {%- if s.image != blank -%}
+          <picture>
+            {%- if s.image_mobile != blank -%}<source media="(max-width: 859px)" srcset="{{ s.image_mobile | image_url: width: 1000 }}">{%- endif -%}
+            {{ s.image | image_url: width: 1600 | image_tag: widths: '500, 800, 1100, 1600', sizes: '(min-width: 860px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
+          </picture>
+        {%- else -%}
+          <img src="{{ 'sp-hero.webp' | asset_url }}" alt="" width="1356" height="1155" fetchpriority="high">
+        {%- endif -%}
+      </div>
+      {%- if s.show_deco -%}<span class="sp-deco sp-hero__star1 sp-twinkle">{% render 'sp-icon', name: 'star8' %}</span>{%- endif -%}
+      {%- if s.badge != blank -%}<div class="sp-hero__badge sp-float">{% render 'sp-icon', name: 'heart' %}<span>{{ s.badge | escape | newline_to_br }}</span></div>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solar hero",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Shopify Developer"
+    },
+    {
+      "type": "text",
+      "id": "line1",
+      "label": "Headline line 1",
+      "default": "Shopify"
+    },
+    {
+      "type": "text",
+      "id": "line2",
+      "label": "Headline line 2 (colored)",
+      "default": "Stores"
+    },
+    {
+      "type": "text",
+      "id": "line3",
+      "label": "Headline line 3",
+      "default": "That"
+    },
+    {
+      "type": "text",
+      "id": "script",
+      "label": "Handwritten word",
+      "default": "Shine"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Hi, I am Ira Gohel, a Shopify Developer with 4+ years of experience building responsive online stores, custom themes and sections that are fast, easy to use and simple to edit."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "btn1",
+      "label": "Button 1 label",
+      "default": "View my work"
+    },
+    {
+      "type": "url",
+      "id": "link1",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "text",
+      "id": "btn2",
+      "label": "Button 2 label",
+      "default": "About me"
+    },
+    {
+      "type": "url",
+      "id": "link2",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "text",
+      "id": "btn3",
+      "label": "Resume button label",
+      "default": "Download resume"
+    },
+    {
+      "type": "url",
+      "id": "link3",
+      "label": "Resume link",
+      "info": "Upload the PDF in Content > Files and paste its link. The button stays hidden until a link is set"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Best result: a PNG cut-out with a transparent background, about 1400px tall"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image (optional)",
+      "info": "Used only when the main image is set"
+    },
+    {
+      "type": "select",
+      "id": "image_style",
+      "label": "Image style",
+      "options": [
+        {
+          "value": "cutout",
+          "label": "Cut-out in front of the circle"
+        },
+        {
+          "value": "circle",
+          "label": "Normal photo inside the circle"
+        }
+      ],
+      "default": "cutout"
+    },
+    {
+      "type": "textarea",
+      "id": "badge",
+      "label": "Round badge text",
+      "default": "Creative\nwith\npurpose"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_deco",
+      "label": "Show stars, sun rays and shapes",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Size"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Headline size, desktop",
+      "min": 60,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 116
+    },
+    {
+      "type": "range",
+      "id": "title_size_m",
+      "label": "Headline size, mobile",
+      "min": 36,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 62
+    },
+    {
+      "type": "range",
+      "id": "art_height",
+      "label": "Image height, desktop",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 720
+    },
+    {
+      "type": "range",
+      "id": "art_height_m",
+      "label": "Image height, mobile",
+      "min": 280,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 430
+    },
+    {
+      "type": "header",
+      "content": "Colors (empty = theme colors)"
+    },
+    {
+      "type": "color",
+      "id": "pink",
+      "label": "Circle and handwriting"
+    },
+    {
+      "type": "color",
+      "id": "orange",
+      "label": "Headline and buttons"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Menu anchor",
+      "default": "home",
+      "info": "Menu links to this section use # and this word, for example #home"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top space, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ptm",
+      "label": "Top space, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "Solar hero"
+    }
+  ]
+}
+{% endschema %}

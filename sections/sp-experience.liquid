@@ -1,0 +1,239 @@
+{%- assign s = section.settings -%}
+<section{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %} class="sp sp-exp" style="--pt:{{ s.pt }}px;--pb:{{ s.pb }}px;--ptm:{{ s.ptm }}px;--pbm:{{ s.pbm }}px;{% if s.panel_color != blank %}--sp-panel-local:{{ s.panel_color }};{% endif %}{% if s.heading_color != blank %}--sp-section-heading:{{ s.heading_color }};{% endif %}">
+  {%- liquid
+    assign jobs = section.blocks | where: 'type', 'job'
+    assign schools = section.blocks | where: 'type', 'school'
+  -%}
+  <div class="sp-wrap{% if jobs.size > 0 and schools.size > 0 %} sp-exp__grid{% endif %}">
+    {%- if jobs.size > 0 -%}
+      <div class="sp-panel" data-sp-reveal>
+        {%- if s.heading != blank -%}<h2 class="sp-h2">{{ s.heading | escape }}</h2>{%- endif -%}
+        <ol class="sp-time">
+          {%- for block in jobs -%}
+            {%- assign b = block.settings -%}
+            <li {{ block.shopify_attributes }}>
+              <p class="sp-time__date">{{ b.dates | escape }}</p>
+              <h3>{{ b.role | escape }}</h3>
+              <p class="sp-time__org">{{ b.company | escape }}</p>
+              <div class="sp-time__text">{{ b.text }}</div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    {%- endif -%}
+    {%- if schools.size > 0 -%}
+      <div class="sp-panel" data-sp-reveal>
+        {%- if s.heading2 != blank -%}<h2 class="sp-h2">{{ s.heading2 | escape }}</h2>{%- endif -%}
+        <ul class="sp-edu">
+          {%- for block in schools -%}
+            {%- assign b = block.settings -%}
+            <li {{ block.shopify_attributes }}>
+              <span class="sp-dot sp-dot--lg">{% render 'sp-icon', name: 'school' %}</span>
+              <div><h3>{{ b.degree | escape }}</h3><p>{{ b.school | escape }}{% if b.year != blank %}, {{ b.year | escape }}{% endif %}</p></div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solar experience",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Experience heading",
+      "default": "Work experience"
+    },
+    {
+      "type": "text",
+      "id": "heading2",
+      "label": "Education heading",
+      "default": "Education"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Menu anchor",
+      "default": "experience",
+      "info": "Menu links to this section use # and this word, for example #experience"
+    },
+    {
+      "type": "header",
+      "content": "Colors (empty = theme colors)"
+    },
+    {
+      "type": "color",
+      "id": "panel_color",
+      "label": "Panel background"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top space, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom space, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "ptm",
+      "label": "Top space, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "pbm",
+      "label": "Bottom space, mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "job",
+      "name": "Job",
+      "settings": [
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Job title",
+          "default": "Job title"
+        },
+        {
+          "type": "text",
+          "id": "company",
+          "label": "Company",
+          "default": "Company"
+        },
+        {
+          "type": "text",
+          "id": "dates",
+          "label": "Dates",
+          "default": "2024 to present"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "What you did",
+          "default": "<p>Describe your work in one or two sentences.</p>"
+        }
+      ]
+    },
+    {
+      "type": "school",
+      "name": "Education",
+      "settings": [
+        {
+          "type": "text",
+          "id": "degree",
+          "label": "Degree",
+          "default": "Degree"
+        },
+        {
+          "type": "text",
+          "id": "school",
+          "label": "School",
+          "default": "School or university"
+        },
+        {
+          "type": "text",
+          "id": "year",
+          "label": "Year",
+          "default": "2024"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Solar experience",
+      "blocks": [
+        {
+          "type": "job",
+          "settings": {
+            "role": "UI/UX Designer",
+            "company": "Atharva System",
+            "dates": "April 2023 to present",
+            "text": "<p>I lead the design and frontend execution of responsive websites on Shopify, WordPress and Wix. I specialize in intuitive interfaces, custom sections and mobile-first experiences that align with client goals.</p><ul><li>Designed complete UI flows in Figma, from wireframes to high-fidelity mockups, for a seamless developer handoff.</li><li>Collaborated with developers to ensure pixel-perfect implementation of designs.</li><li>Designed visual assets using Photoshop and Illustrator.</li><li>Developed responsive, user-friendly Shopify themes and custom sections, including schema-based admin customization.</li><li>Built interactive, mobile-optimized layouts in Wix Studio using Velo and advanced design tools.</li><li>Created custom layouts and components in WordPress using Elementor.</li></ul>"
+          }
+        },
+        {
+          "type": "job",
+          "settings": {
+            "role": "UI/UX Designer",
+            "company": "Teksun",
+            "dates": "January to March 2023",
+            "text": "<p>I completed a 3-month training program in UI/UX and graphic design, where I honed my skills in creating intuitive user interfaces and engaging visual content.</p>"
+          }
+        },
+        {
+          "type": "job",
+          "settings": {
+            "role": "Web Designing",
+            "company": "AAN Websolution",
+            "dates": "July to October 2022",
+            "text": "<p>I completed a 3-month training program in web design and became proficient in HTML, CSS, JavaScript and Bootstrap.</p>"
+          }
+        },
+        {
+          "type": "school",
+          "settings": {
+            "degree": "B.C.A.",
+            "school": "Maharaja Krishnakumarsinhji Bhavnagar University",
+            "year": "2021"
+          }
+        },
+        {
+          "type": "school",
+          "settings": {
+            "degree": "H.S.C. (12th Grade)",
+            "school": "Shree Sahjanand Vidhyalay",
+            "year": "2018"
+          }
+        },
+        {
+          "type": "school",
+          "settings": {
+            "degree": "S.S.C. (10th Grade)",
+            "school": "Shree Sahjanand Vidhyalay",
+            "year": "2016"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
