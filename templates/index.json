@@ -1,0 +1,619 @@
+{
+  "sections": {
+    "hero": {
+      "type": "sp-hero",
+      "settings": {
+        "link1": "/#work",
+        "link2": "/#about"
+      }
+    },
+    "about": {
+      "type": "sp-about",
+      "blocks": {
+        "skill_1": {
+          "type": "skill",
+          "settings": {
+            "icon": "box",
+            "text": "Shopify Themes"
+          }
+        },
+        "skill_2": {
+          "type": "skill",
+          "settings": {
+            "icon": "pen",
+            "text": "Custom Sections"
+          }
+        },
+        "skill_3": {
+          "type": "skill",
+          "settings": {
+            "icon": "browser",
+            "text": "HTML, CSS, JavaScript"
+          }
+        },
+        "skill_4": {
+          "type": "skill",
+          "settings": {
+            "icon": "mobile",
+            "text": "Responsive Design"
+          }
+        },
+        "skill_5": {
+          "type": "skill",
+          "settings": {
+            "icon": "figma",
+            "text": "Figma to Shopify"
+          }
+        }
+      },
+      "block_order": [
+        "skill_1",
+        "skill_2",
+        "skill_3",
+        "skill_4",
+        "skill_5"
+      ],
+      "settings": {}
+    },
+    "marquee": {
+      "type": "sp-marquee",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "Shopify Developer"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "Custom Themes"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "Custom Sections"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "Responsive Design"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "text": "Figma to Shopify"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "text": "AI-Powered Workflow"
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "text": "WordPress & Wix"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7"
+      ],
+      "settings": {}
+    },
+    "tools": {
+      "type": "sp-tools",
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "icon": "box",
+            "title": "Shopify & platforms",
+            "items": "Shopify, Custom Themes, Custom Sections, WordPress, Elementor, Wix Studio, Velo"
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "icon": "browser",
+            "title": "Frontend development",
+            "items": "HTML5, CSS3, JavaScript, Bootstrap, Responsive Web Design, Cross-Browser Compatibility"
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "icon": "figma",
+            "title": "UI/UX & design",
+            "items": "Figma, Wireframing, Prototyping, User Flows, Photoshop, Illustrator"
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "group_2",
+        "group_3"
+      ],
+      "settings": {}
+    },
+    "ai": {
+      "type": "sp-ai",
+      "blocks": {
+        "tool_1": {
+          "type": "tool",
+          "settings": {
+            "text": "Claude"
+          }
+        },
+        "tool_2": {
+          "type": "tool",
+          "settings": {
+            "text": "Claude Code"
+          }
+        },
+        "tool_3": {
+          "type": "tool",
+          "settings": {
+            "text": "ChatGPT"
+          }
+        },
+        "tool_4": {
+          "type": "tool",
+          "settings": {
+            "text": "Gemini"
+          }
+        },
+        "prompt_5": {
+          "type": "prompt",
+          "settings": {
+            "text": "Build a Shopify section the client can edit without code"
+          }
+        },
+        "prompt_6": {
+          "type": "prompt",
+          "settings": {
+            "text": "Compare this page with my Figma design and list every difference"
+          }
+        },
+        "prompt_7": {
+          "type": "prompt",
+          "settings": {
+            "text": "Make this layout work perfectly on small phones"
+          }
+        },
+        "use_8": {
+          "type": "use",
+          "settings": {
+            "icon": "code",
+            "title": "Build faster",
+            "text": "I use AI to write and improve Liquid, CSS and JavaScript for custom sections."
+          }
+        },
+        "use_9": {
+          "type": "use",
+          "settings": {
+            "icon": "figma",
+            "title": "Design to code",
+            "text": "AI helps me turn Figma layouts into Shopify sections and spot differences."
+          }
+        },
+        "use_10": {
+          "type": "use",
+          "settings": {
+            "icon": "image",
+            "title": "Ideas and visuals",
+            "text": "I explore banner concepts, images and text before the final design."
+          }
+        },
+        "use_11": {
+          "type": "use",
+          "settings": {
+            "icon": "check",
+            "title": "Checked by me",
+            "text": "I review and test every result on desktop and phone before it goes live."
+          }
+        }
+      },
+      "block_order": [
+        "tool_1",
+        "tool_2",
+        "tool_3",
+        "tool_4",
+        "prompt_5",
+        "prompt_6",
+        "prompt_7",
+        "use_8",
+        "use_9",
+        "use_10",
+        "use_11"
+      ],
+      "settings": {}
+    },
+    "works": {
+      "type": "sp-works",
+      "blocks": {
+        "project_1": {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "Mezlan",
+            "subtitle": "Men's luxury footwear, USA",
+            "bg": "#FCDCC4",
+            "link": "https://www.mezlan.com",
+            "asset": "ira-work-mezlan.webp",
+            "text": "<ul><li>Designed responsive product listing and detail pages for a premium men's shoe brand with international shipping.</li><li>Built custom theme sections for collection filtering and a multi-currency country switcher.</li></ul>"
+          }
+        },
+        "project_2": {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "Mezlan Warehouse",
+            "subtitle": "Designer shoe outlet, USA",
+            "bg": "#FFDCD8",
+            "link": "https://www.mezlanwarehouse.com",
+            "asset": "ira-work-mezlan-warehouse.webp",
+            "text": "<ul><li>Designed a sale-focused outlet version of the Mezlan brand with a UI adapted for discount browsing.</li><li>Optimized cart and checkout flows for higher conversion on clearance products.</li></ul>"
+          }
+        },
+        "project_3": {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "Office Complete",
+            "subtitle": "B2B office furniture, UK",
+            "bg": "#FFD08A",
+            "link": "https://officecomplete.co.uk",
+            "asset": "ira-work-office-complete.webp",
+            "text": "<ul><li>Designed a multi-category store for a UK office supplies retailer with VAT-clear pricing.</li><li>Built intuitive navigation for a large catalog of breakout, meeting room and desk furniture.</li></ul>"
+          }
+        },
+        "project_4": {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "By Johnny",
+            "subtitle": "Women's fashion, Australia",
+            "bg": "#FFE0DC",
+            "link": "https://byjohnny.com.au/",
+            "asset": "ira-work-by-johnny.webp",
+            "text": "<ul><li>Designed collection pages and product cards for an Australian women's fashion brand with an editorial visual language.</li><li>Built mobile-first navigation and responsive category filtering for a large seasonal catalog.</li></ul>"
+          }
+        },
+        "project_5": {
+          "type": "project",
+          "settings": {
+            "category": "Shopify",
+            "title": "Marley Legacy",
+            "subtitle": "Lifestyle accessories, Canada",
+            "bg": "#FFDCD8",
+            "link": "https://marleylegacy.com/",
+            "asset": "ira-work-marley-legacy.webp",
+            "text": "<ul><li>Designed an age-gated shopping experience with premium product presentation and launch promotion UI.</li><li>Implemented discount banner components and optimized the mobile checkout flow.</li></ul>"
+          }
+        },
+        "project_6": {
+          "type": "project",
+          "settings": {
+            "category": "WordPress",
+            "title": "MOX London",
+            "subtitle": "Creative agency, UK",
+            "bg": "#FCDCC4",
+            "link": "https://mox.staging.project-progress.net/home-page/",
+            "asset": "ira-work-mox.webp",
+            "text": "<ul><li>Designed a bold editorial homepage with a full-screen video showreel for a London creative practice.</li><li>Built custom WordPress layouts with a mobile-first, performance-focused approach.</li></ul>"
+          }
+        },
+        "project_7": {
+          "type": "project",
+          "settings": {
+            "category": "Wix",
+            "title": "CEA",
+            "subtitle": "Construction Employers’ Association, USA",
+            "bg": "#FFD08A",
+            "link": "https://www.cea-ca.org/",
+            "asset": "ira-work-cea.webp",
+            "text": "<ul><li>Designed a multi-page informational site for a California construction industry association.</li><li>Structured content covering leadership, labor relations and member services.</li></ul>"
+          }
+        },
+        "project_8": {
+          "type": "project",
+          "settings": {
+            "category": "Wix",
+            "title": "Yocan Canada",
+            "subtitle": "Vaporizer store, Canada",
+            "bg": "#FFE0DC",
+            "link": "https://www.yocanonline.ca/",
+            "asset": "ira-work-yocan.webp",
+            "text": "<ul><li>Designed product catalog pages for a brand with several sub-brand categories (Yocan Black, Red).</li><li>Created responsive Wix layouts for new arrivals and category navigation with a clean visual hierarchy.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "project_1",
+        "project_2",
+        "project_3",
+        "project_4",
+        "project_5",
+        "project_6",
+        "project_7",
+        "project_8"
+      ],
+      "settings": {
+        "link": "/#contact"
+      }
+    },
+    "services": {
+      "type": "sp-services",
+      "blocks": {
+        "service_1": {
+          "type": "service",
+          "settings": {
+            "icon": "box",
+            "title": "Shopify Development",
+            "text": "Responsive, user-friendly themes"
+          }
+        },
+        "service_2": {
+          "type": "service",
+          "settings": {
+            "icon": "pen",
+            "title": "Custom Sections",
+            "text": "Dynamic sections you edit in the admin"
+          }
+        },
+        "service_3": {
+          "type": "service",
+          "settings": {
+            "icon": "browser",
+            "title": "Frontend Development",
+            "text": "HTML, CSS, JavaScript and Bootstrap"
+          }
+        },
+        "service_4": {
+          "type": "service",
+          "settings": {
+            "icon": "monitor",
+            "title": "WordPress & Wix Studio",
+            "text": "Custom layouts with Elementor and Velo"
+          }
+        },
+        "service_5": {
+          "type": "service",
+          "settings": {
+            "icon": "figma",
+            "title": "UI/UX Design",
+            "text": "Wireframes, prototypes and user flows"
+          }
+        },
+        "service_6": {
+          "type": "service",
+          "settings": {
+            "icon": "bulb",
+            "title": "Visual Design",
+            "text": "Graphics in Photoshop and Illustrator"
+          }
+        },
+        "stat_7": {
+          "type": "stat",
+          "settings": {
+            "number": "4+",
+            "label": "Years of experience",
+            "bg": "#FCDFC8",
+            "number_color": "#F0481A",
+            "text_color": "#0F1524"
+          }
+        },
+        "stat_8": {
+          "type": "stat",
+          "settings": {
+            "number": "8",
+            "label": "Featured client projects",
+            "bg": "#FF7FA0",
+            "number_color": "#FFFFFF",
+            "text_color": "#0F1524"
+          }
+        },
+        "stat_9": {
+          "type": "stat",
+          "settings": {
+            "number": "3",
+            "label": "Website platforms",
+            "bg": "#FCDFC8",
+            "number_color": "#F0481A",
+            "text_color": "#0F1524"
+          }
+        },
+        "stat_10": {
+          "type": "stat",
+          "settings": {
+            "number": "4",
+            "label": "Client countries",
+            "bg": "#FFC27A",
+            "number_color": "#E03C10",
+            "text_color": "#0F1524"
+          }
+        }
+      },
+      "block_order": [
+        "service_1",
+        "service_2",
+        "service_3",
+        "service_4",
+        "service_5",
+        "service_6",
+        "stat_7",
+        "stat_8",
+        "stat_9",
+        "stat_10"
+      ],
+      "settings": {}
+    },
+    "experience": {
+      "type": "sp-experience",
+      "blocks": {
+        "job_1": {
+          "type": "job",
+          "settings": {
+            "role": "UI/UX Designer",
+            "company": "Atharva System",
+            "dates": "April 2023 to present",
+            "text": "<p>I lead the design and frontend execution of responsive websites on Shopify, WordPress and Wix. I specialize in intuitive interfaces, custom sections and mobile-first experiences that align with client goals.</p><ul><li>Designed complete UI flows in Figma, from wireframes to high-fidelity mockups, for a seamless developer handoff.</li><li>Collaborated with developers to ensure pixel-perfect implementation of designs.</li><li>Designed visual assets using Photoshop and Illustrator.</li><li>Developed responsive, user-friendly Shopify themes and custom sections, including schema-based admin customization.</li><li>Built interactive, mobile-optimized layouts in Wix Studio using Velo and advanced design tools.</li><li>Created custom layouts and components in WordPress using Elementor.</li></ul>"
+          }
+        },
+        "job_2": {
+          "type": "job",
+          "settings": {
+            "role": "UI/UX Designer",
+            "company": "Teksun",
+            "dates": "January to March 2023",
+            "text": "<p>I completed a 3-month training program in UI/UX and graphic design, where I honed my skills in creating intuitive user interfaces and engaging visual content.</p>"
+          }
+        },
+        "job_3": {
+          "type": "job",
+          "settings": {
+            "role": "Web Designing",
+            "company": "AAN Websolution",
+            "dates": "July to October 2022",
+            "text": "<p>I completed a 3-month training program in web design and became proficient in HTML, CSS, JavaScript and Bootstrap.</p>"
+          }
+        },
+        "school_4": {
+          "type": "school",
+          "settings": {
+            "degree": "B.C.A.",
+            "school": "Maharaja Krishnakumarsinhji Bhavnagar University",
+            "year": "2021"
+          }
+        },
+        "school_5": {
+          "type": "school",
+          "settings": {
+            "degree": "H.S.C. (12th Grade)",
+            "school": "Shree Sahjanand Vidhyalay",
+            "year": "2018"
+          }
+        },
+        "school_6": {
+          "type": "school",
+          "settings": {
+            "degree": "S.S.C. (10th Grade)",
+            "school": "Shree Sahjanand Vidhyalay",
+            "year": "2016"
+          }
+        }
+      },
+      "block_order": [
+        "job_1",
+        "job_2",
+        "job_3",
+        "school_4",
+        "school_5",
+        "school_6"
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "sp-testimonials",
+      "blocks": {
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "text": "Your first client review goes here. Two or three sentences about working with you are enough.",
+            "name": "Client name",
+            "role": "Role, Company"
+          }
+        },
+        "quote_2": {
+          "type": "quote",
+          "settings": {
+            "text": "Your second client review goes here. A note about the result works well.",
+            "name": "Client name",
+            "role": "Role, Company"
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "text": "Your third client review goes here. Add a photo to make it feel personal.",
+            "name": "Client name",
+            "role": "Role, Company"
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "quote_2",
+        "quote_3"
+      ],
+      "settings": {},
+      "disabled": true
+    },
+    "cta": {
+      "type": "sp-cta",
+      "blocks": {
+        "contact_1": {
+          "type": "contact",
+          "settings": {
+            "icon": "mail",
+            "text": "iragohel235@gmail.com"
+          }
+        },
+        "contact_2": {
+          "type": "contact",
+          "settings": {
+            "icon": "linkedin",
+            "text": "linkedin.com/in/ira-gohel",
+            "link": "https://linkedin.com/in/ira-gohel"
+          }
+        },
+        "contact_3": {
+          "type": "contact",
+          "settings": {
+            "icon": "figma",
+            "text": "Figma portfolio",
+            "link": "https://www.figma.com/design/OWkjPa57gxfYMrsFZ3lWbU/Ecommerce-Designs"
+          }
+        },
+        "contact_4": {
+          "type": "contact",
+          "settings": {
+            "icon": "pin",
+            "text": "Ahmedabad, Gujarat"
+          }
+        }
+      },
+      "block_order": [
+        "contact_1",
+        "contact_2",
+        "contact_3",
+        "contact_4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "about",
+    "marquee",
+    "tools",
+    "ai",
+    "works",
+    "services",
+    "experience",
+    "reviews",
+    "cta"
+  ]
+}

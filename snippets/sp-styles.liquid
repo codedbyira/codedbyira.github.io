@@ -1,0 +1,49 @@
+{%- comment -%}
+  Outputs the Solar Pop design settings (Theme settings > Solar Pop design) as CSS variables.
+{%- endcomment -%}
+{%- liquid
+  case settings.sp_script_font
+    when 'sacramento'
+      assign sp_script_family = 'SP Sacramento'
+      assign sp_script_file = 'sp-font-sacramento.woff2'
+    when 'allison'
+      assign sp_script_family = 'SP Allison'
+      assign sp_script_file = 'sp-font-allison.woff2'
+    else
+      assign sp_script_family = 'SP Delafield'
+      assign sp_script_file = 'sp-font-delafield.woff2'
+  endcase
+  assign sp_body_bold = settings.sp_body_font | font_modify: 'weight', '700'
+  assign sp_body_semi = settings.sp_body_font | font_modify: 'weight', '600'
+  assign sp_body_medium = settings.sp_body_font | font_modify: 'weight', '500'
+-%}
+{% style %}
+  {{ settings.sp_heading_font | font_face: font_display: 'swap' }}
+  {{ settings.sp_body_font | font_face: font_display: 'swap' }}
+  {{ sp_body_medium | font_face: font_display: 'swap' }}
+  {{ sp_body_semi | font_face: font_display: 'swap' }}
+  {{ sp_body_bold | font_face: font_display: 'swap' }}
+  @font-face {
+    font-family: '{{ sp_script_family }}';
+    src: url('{{ sp_script_file | asset_url }}') format('woff2');
+    font-display: swap;
+  }
+  :root {
+    --sp-cream: {{ settings.sp_cream }};
+    --sp-panel: {{ settings.sp_panel }};
+    --sp-peach: {{ settings.sp_peach }};
+    --sp-orange: {{ settings.sp_orange }};
+    --sp-orange-text: {{ settings.sp_orange | color_darken: 8 }};
+    --sp-on-orange: {{ settings.sp_on_orange }};
+    --sp-pink: {{ settings.sp_pink }};
+    --sp-amber: {{ settings.sp_amber }};
+    --sp-ink: {{ settings.sp_ink }};
+    --sp-radius: {{ settings.sp_radius }}px;
+    --sp-heading: {{ settings.sp_heading_font.family }}, {{ settings.sp_heading_font.fallback_families }};
+    --sp-heading-weight: {{ settings.sp_heading_font.weight }};
+    --sp-heading-style: {{ settings.sp_heading_font.style }};
+    --sp-body: {{ settings.sp_body_font.family }}, {{ settings.sp_body_font.fallback_families }};
+    --sp-script: '{{ sp_script_family }}', cursive;
+  }
+  body.gradient { background: var(--sp-cream); }
+{% endstyle %}
