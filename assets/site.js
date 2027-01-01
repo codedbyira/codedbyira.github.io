@@ -99,7 +99,7 @@
     ['.sp-time > li', '', 0.1],
   ];
   const initReveal = (root) => {
-    if (!canMove()) return;
+    if (!canMove() || window.Shopify?.designMode) return;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ isIntersecting, target }) => {
         if (!isIntersecting) return;
@@ -226,7 +226,7 @@
 
   const initHover = (root) => {
     if (!canMove() || !hasMouse.matches) return;
-    root.querySelectorAll('.sp-hero__title').forEach(splitLetters);
+    if (!window.Shopify?.designMode) root.querySelectorAll('.sp-hero__title').forEach(splitLetters);
     root.querySelectorAll('.sp-proj').forEach(tilt);
     root.querySelectorAll('.sp-btn').forEach(liquidButton);
     root.querySelectorAll('.sp-stat, .sp-hero__badge').forEach((el) => el.addEventListener('pointerenter', () => burst(el)));
@@ -236,7 +236,7 @@
   const initTyping = (section) => {
     const prompts = [...section.querySelectorAll('.sp-ai__prompts li')].map((li) => li.textContent.trim()).filter(Boolean);
     const typed = section.querySelector('.sp-ai__typed');
-    if (!typed || !prompts.length || !canMove()) return;
+    if (!typed || !prompts.length || !canMove() || window.Shopify?.designMode) return;
     section.classList.add('sp-ai--typing');
     let prompt = 0;
     let letter = 0;
@@ -274,4 +274,10 @@
     init(document);
   }
 
+  /* Theme editor */
+  document.addEventListener('shopify:section:load', (event) => init(event.target));
+  document.addEventListener('shopify:block:select', (event) => {
+    event.target.closest('.sp-love__track, .sp-works__grid--swipe')
+      && event.target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+  });
 })();

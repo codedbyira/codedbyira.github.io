@@ -1,29 +1,11 @@
-/* Base styles and fonts */
 @font-face { font-family: "Work Sans"; font-weight: 800; font-display: swap; src: url(work-sans-800.woff2) format("woff2"); }
 @font-face { font-family: "DM Sans"; font-weight: 400 700; font-display: swap; src: url(dm-sans.woff2) format("woff2"); }
-@font-face { font-family: "SP Sacramento"; font-display: swap; src: url(sp-font-sacramento.woff2) format("woff2"); }
-:root {
-    --sp-cream: #FFF1E0;
-    --sp-panel: #FFF7EE;
-    --sp-peach: #FCE0CC;
-    --sp-orange: #F0481A;
-    --sp-orange-text: color-mix(in srgb, #F0481A, #000 12.8%);
-    --sp-on-orange: #FFFFFF;
-    --sp-pink: #FF7FA0;
-    --sp-amber: #FFC27A;
-    --sp-ink: #0F1524;
-    --sp-radius: 34px;
-    --sp-heading: "Work Sans", sans-serif;
-    --sp-heading-weight: 800;
-    --sp-heading-style: normal;
-    --sp-body: "DM Sans", sans-serif;
-    --sp-script: 'SP Sacramento', cursive;
-  }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--sp-cream); color: var(--sp-ink); font-family: var(--sp-body); }
+body { margin: 0; color: var(--sp-ink); font-family: var(--sp-body); }
 button { font: inherit; }
-
+/* Solar Pop: shared styles for the sp-* sections.
+   Colors and fonts come from Theme settings > Solar Pop design (snippets/sp-styles.liquid). */
 
 .sp {
   position: relative;
@@ -76,6 +58,7 @@ button { font: inherit; }
 }
 
 .sp-panel[id] { scroll-margin-top: 90px; }
+@media (min-width: 750px) { .content-for-layout .product__column-sticky { top: 10rem; } }
 
 /* Buttons */
 .sp .sp-btn {
