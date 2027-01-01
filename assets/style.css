@@ -445,16 +445,16 @@ button { font: inherit; }
 
   /* First screen entrance */
   .sp-motion .sp-eyebrow { animation: sp-left 0.6s ease-out backwards; }
-  .sp-motion .sp-hero__title > span { animation: sp-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards; }
-  .sp-motion .sp-hero__title > span:nth-child(2) { animation-delay: 0.22s; }
-  .sp-motion .sp-hero__title > span:nth-child(3) { animation-delay: 0.34s; }
-  .sp-motion .sp-hero__title .sp-script { animation: sp-write 1.2s ease-in-out 0.8s backwards; }
-  .sp-motion .sp-hero__text { animation: sp-rise 0.7s ease-out 0.5s backwards; }
-  .sp-motion .sp-hero__btns { animation: sp-rise 0.7s ease-out 0.65s backwards; }
-  .sp-motion .sp-hero__disc { animation: sp-grow 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.1) backwards; }
-  .sp-motion .sp-hero__disc--orange { animation-delay: 0.25s; }
-  .sp-motion .sp-hero__img img { animation: sp-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards; }
-  .sp-motion .sp-hero__badge { animation: sp-pop 0.7s ease-out 0.9s backwards, sp-float 5s ease-in-out 1.6s infinite; }
+  .sp-motion .sp-hero__title > span { animation: sp-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--intro, 0s) + 0.1s) backwards; }
+  .sp-motion .sp-hero__title > span:nth-child(2) { animation-delay: calc(var(--intro, 0s) + 0.22s); }
+  .sp-motion .sp-hero__title > span:nth-child(3) { animation-delay: calc(var(--intro, 0s) + 0.34s); }
+  .sp-motion .sp-hero__title .sp-script { animation: sp-write 1.2s ease-in-out calc(var(--intro, 0s) + 0.8s) backwards; }
+  .sp-motion .sp-hero__text { animation: sp-rise 0.7s ease-out calc(var(--intro, 0s) + 0.5s) backwards; }
+  .sp-motion .sp-hero__btns { animation: sp-rise 0.7s ease-out calc(var(--intro, 0s) + 0.65s) backwards; }
+  .sp-motion .sp-hero__disc { animation: sp-grow 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.1) var(--intro, 0s) backwards; }
+  .sp-motion .sp-hero__disc--orange { animation-delay: calc(var(--intro, 0s) + 0.25s); }
+  .sp-motion .sp-hero__img img { animation: sp-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--intro, 0s) + 0.2s) backwards; }
+  .sp-motion .sp-hero__badge { animation: sp-pop 0.7s ease-out calc(var(--intro, 0s) + 0.9s) backwards, sp-float 5s ease-in-out calc(var(--intro, 0s) + 1.6s) infinite; }
 
   /* Shapes follow the mouse a little */
   .sp-motion .sp-hero__disc, .sp-motion .sp-hero__burst, .sp-motion .sp-hero__star1, .sp-motion .sp-hero__badge { transition: translate 0.4s ease-out; }
@@ -469,7 +469,6 @@ button { font: inherit; }
   .sp-motion .sp-in { animation: sp-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) backwards; }
   .sp-motion .sp-in--pop { animation-name: sp-pop; animation-duration: 0.55s; }
   .sp-motion .sp-in--left { animation-name: sp-left; }
-  .sp-motion .sp-time > li.sp-in::after { transform-origin: top; animation: sp-line 1s ease-out 0.3s backwards; }
   .sp-motion .sp-cta__script.sp-in { animation: sp-write 1.5s ease-in-out 0.25s backwards; }
 
   /* AI section */
@@ -566,5 +565,99 @@ button { font: inherit; }
   .sp-motion .sp-cta__contacts a:hover svg { animation: sp-toss 0.8s ease-out; }
   .sp-motion .sp-hero__art:hover .sp-hero__burst svg { scale: 1.2; }
   .sp-motion .sp-hero__burst svg { transition: scale 0.6s cubic-bezier(0.2, 1.4, 0.4, 1); }
+}
+/* ---------- Big motion: opening, scroll and entrance effects ---------- */
+@property --sp-hole { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes sp-hole { to { --sp-hole: 150vmax; visibility: hidden; } }
+@keyframes sp-intro-sun { 0% { transform: scale(0) rotate(-200deg); } 45% { transform: scale(1) rotate(0); } 70% { transform: scale(0.86) rotate(40deg); } 100% { transform: scale(9) rotate(200deg); opacity: 0; } }
+@keyframes sp-intro-name { from { clip-path: inset(0 100% 0 0); } 60%, 80% { clip-path: inset(0); opacity: 1; } to { clip-path: inset(0); opacity: 0; } }
+@keyframes sp-deal { 0% { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 60px)) rotate(var(--fr, 0deg)) scale(0.72); } 30% { opacity: 1; } 78% { transform: translate(0, -10px) rotate(0) scale(1.02); } }
+@keyframes sp-iris { from { clip-path: circle(0 at 78% 88%); } to { clip-path: circle(150% at 78% 88%); } }
+@keyframes sp-open { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes sp-flip { from { opacity: 0; transform: translateY(0.7em) rotateX(-95deg); } 65% { opacity: 1; transform: translateY(-0.08em) rotateX(14deg); } }
+@keyframes sp-bounce { 0% { opacity: 0; transform: translateY(-1.6em) rotate(var(--r, -12deg)); } 50% { opacity: 1; transform: translateY(0) scaleY(0.84); } 70% { transform: translateY(-0.26em) scaleY(1.04); } 86% { transform: translateY(0) scaleY(0.95); } }
+@keyframes sp-wipe { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+@keyframes sp-drop { 0% { opacity: 0; transform: translateY(-150px) rotate(-28deg); } 50% { opacity: 1; transform: translateY(0) rotate(7deg); } 68% { transform: translateY(-24px) rotate(-5deg); } 84% { transform: translateY(0) rotate(2deg); } 92% { transform: translateY(-6px); } }
+@keyframes sp-turn { from { opacity: 0; transform: perspective(700px) rotateY(-100deg); } 70% { transform: perspective(700px) rotateY(12deg); } }
+@keyframes sp-hinge { from { opacity: 0; transform: perspective(900px) rotateX(-85deg); } 65% { opacity: 1; transform: perspective(900px) rotateX(12deg); } }
+@keyframes sp-swing { from { opacity: 0; transform: translateX(160px) rotate(16deg); } 65% { opacity: 1; transform: translateX(-10px) rotate(-2deg); } }
+@keyframes sp-bloom { from { scale: 0; rotate: -300deg; } }
+@keyframes sp-lit { 50% { scale: 1.7; } }
+
+.sp-intro, .sp-progress, .sp-cursor, .sp-tint { display: none; }
+.sp-word { display: inline-block; white-space: nowrap; }
+.sp-letter { display: inline-block; }
+.sp-slot { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+.sp-slot__reel, .sp-slot__reel > span { display: block; line-height: 1; }
+.sp-net { inset: 0; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-has-intro { --intro: 1.35s; }
+  .sp-motion .sp-intro {
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: var(--sp-orange); color: var(--sp-cream); pointer-events: none;
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--sp-hole), #000 calc(var(--sp-hole) + 1px)); mask: radial-gradient(circle at 50% 50%, transparent var(--sp-hole), #000 calc(var(--sp-hole) + 1px));
+    animation: sp-hole 0.9s cubic-bezier(0.7, 0, 0.3, 1) 1.15s forwards;
+  }
+  .sp-intro__sun { width: clamp(90px, 14vw, 150px); aspect-ratio: 1; animation: sp-intro-sun 1.75s cubic-bezier(0.5, 0, 0.3, 1) both; }
+  .sp-intro__sun svg { display: block; width: 100%; height: 100%; }
+  .sp-intro__name { font: var(--sp-heading-weight) clamp(26px, 5vw, 54px)/1 var(--sp-heading); letter-spacing: -0.02em; text-transform: uppercase; animation: sp-intro-name 1.3s ease-in-out 0.15s both; }
+
+  /* Progress sun and mouse sun */
+  .sp-motion .sp-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; display: block; pointer-events: none; opacity: min(1, calc(var(--p, 0) * 40)); }
+  .sp-progress__bar { position: absolute; inset: 0; background: linear-gradient(90deg, var(--sp-pink), var(--sp-orange)); transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .sp-progress__sun { position: absolute; left: 0; top: -11px; width: 26px; height: 26px; color: var(--sp-orange); transform: translateX(calc(var(--p, 0) * (100vw - 30px))) rotate(calc(var(--p, 0) * 1440deg)); }
+  .sp-progress__sun svg { display: block; width: 100%; height: 100%; }
+  .sp-motion .sp-cursor { position: fixed; left: 0; top: 0; z-index: 90; display: block; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: var(--sp-orange); pointer-events: none; opacity: 0; transition: opacity 0.25s, color 0.25s; }
+  .sp-cursor.is-on { opacity: 1; }
+  .sp-cursor svg { display: block; width: 100%; height: 100%; transition: scale 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); animation: sp-spin 7s linear infinite; }
+  .sp-cursor.is-link { color: var(--sp-pink); opacity: 0.7; }
+  .sp-cursor.is-link svg { scale: 2.1; }
+  .sp-cursor.is-card svg { scale: 1.5; }
+
+  /* Page color changes from section to section */
+  .sp-motion .sp-tint { position: fixed; inset: 0; z-index: -1; display: block; pointer-events: none; opacity: 0; transition: opacity 0.9s linear; will-change: opacity; }
+  .sp-motion .sp-header { isolation: isolate; }
+  .sp-motion .sp-header > .sp-tint { position: absolute; }
+  .sp-tint--pink { background: var(--sp-pink); }
+  .sp-tint--amber { background: var(--sp-amber); }
+  .sp-motion .sp-tint--pink.is-on { opacity: 0.24; }
+  .sp-motion .sp-tint--amber.is-on { opacity: 0.36; }
+
+  /* Hero comes apart while scrolling away. --hs goes from 0 to 1 */
+  .sp-motion .sp-hero__title .sp-letter { translate: calc(var(--lx, 0) * var(--hs, 0) * 1px) calc(var(--ly, 0) * var(--hs, 0) * 1px); rotate: calc(var(--lr, 0) * var(--hs, 0) * 1deg); }
+  .sp-motion .sp-hero__img { transform-origin: 50% 100%; scale: calc(1 + var(--hs, 0) * 0.13); }
+  .sp-motion .sp-hero__disc--pink { scale: calc(1 + var(--hs, 0) * 0.22); }
+  .sp-motion .sp-hero__burst { scale: calc(1 + var(--hs, 0) * 0.7); }
+  .sp-motion .sp-hero__star1 svg, .sp-motion .sp-hero__star2 svg { rotate: calc(var(--hs, 0) * 320deg); }
+
+  /* Moving text leans with the scroll speed */
+  .sp-motion .sp-marquee__band { transform: rotate(-1deg) skewX(calc(var(--lean, 0) * 1deg)); }
+
+  /* Entrances */
+  .sp-motion .sp-in--deal { animation: sp-deal 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) var(--d, 0s) backwards; }
+  .sp-motion .sp-in--deal.sp-in .sp-card__img { animation: sp-iris 0.9s ease-in-out calc(var(--d, 0s) + 0.35s) backwards; }
+  .sp-motion .sp-in--flip, .sp-motion .sp-in--bounce { animation: none; }
+  .sp-in--flip { perspective: 700px; }
+  .sp-motion .sp-in--flip.sp-in .sp-letter { transform-origin: 50% 100%; animation: sp-flip 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 32ms) backwards; }
+  .sp-motion .sp-in--bounce.sp-in .sp-letter { transform-origin: 50% 100%; animation: sp-bounce 0.95s cubic-bezier(0.4, 0, 0.5, 1) calc(var(--i, 0) * 65ms) backwards; }
+  .sp-motion .sp-in--wipe { animation: sp-wipe 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.15s backwards; }
+  .sp-motion .sp-in--drop { animation: sp-drop 0.95s ease-in-out var(--d, 0s) backwards; }
+  .sp-motion .sp-in--turn { transform-origin: 0 50%; animation: sp-turn 0.85s cubic-bezier(0.3, 0.7, 0.3, 1) var(--d, 0s) backwards; }
+  .sp-motion .sp-in--hinge { transform-origin: 50% 0; animation: sp-hinge 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) var(--d, 0s) backwards; }
+  .sp-motion .sp-in--open { animation: sp-open 1s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .sp-motion .sp-in--swing { animation: sp-swing 1s cubic-bezier(0.3, 0.7, 0.3, 1) backwards; }
+  .sp-motion .sp-in--swing.sp-in .sp-cta__flower svg, .sp-motion .sp-cta__sun.sp-in svg { animation: sp-bloom 1.3s cubic-bezier(0.2, 0.9, 0.25, 1) 0.35s backwards; }
+
+  /* A sun rolls down the timeline. --tp goes from 0 to 1 */
+  .sp .sp-time--roll { position: relative; }
+  .sp-time--roll > li:not(:last-child)::after { display: none; }
+  .sp-time--roll::before { content: ''; position: absolute; left: 7px; top: 12px; width: 4px; height: var(--th, 0px); border-radius: 4px; background: linear-gradient(var(--sp-orange), var(--sp-pink)) no-repeat 0 0 / 100% calc(var(--tp, 0) * 100%), color-mix(in srgb, var(--sp-orange) 20%, transparent); }
+  .sp-time--roll::after {
+    content: ''; position: absolute; z-index: 2; left: -8px; top: -5px; width: 34px; height: 34px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='15' fill='%23F0481A' stroke='%23FFF7EE' stroke-width='3'/%3E%3Cg stroke='%23F0481A' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 4v7M32 53v7M4 32h7M53 32h7M12 12l5 5M47 47l5 5M52 12l-5 5M17 47l-5 5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    transform: translateY(calc(var(--tp, 0) * var(--th, 0px))) rotate(calc(var(--tp, 0) * 1080deg));
+  }
+  .sp-time--roll > li.is-lit::before { animation: sp-lit 0.5s ease-out; }
 }
 @media print { .sp-wait { opacity: 1 !important; } }
