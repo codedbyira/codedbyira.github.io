@@ -404,7 +404,7 @@ button { font: inherit; }
 }
 
 /* ---------- Moving text ---------- */
-.sp-marquee { overflow: hidden; }
+.sp-marquee { overflow-x: clip; overflow-y: visible; z-index: 6; }
 .sp-marquee__band { display: flex; width: 104%; margin-left: -2%; padding: 14px 0; background: var(--mq-bg, var(--sp-orange)); color: var(--mq-text, var(--sp-on-orange)); transform: rotate(-1deg); }
 .sp-marquee__set { display: flex; flex: none; }
 .sp-marquee__set li { display: flex; align-items: center; gap: 26px; padding-right: 26px; font-size: clamp(18px, 1.9vw, 26px); text-transform: uppercase; white-space: nowrap; }
@@ -500,6 +500,14 @@ button { font: inherit; }
   .sp-motion .sp-nav .sp-roll::after { content: attr(data-text); content: attr(data-text) / ''; position: absolute; left: 0; top: 0; color: var(--sp-orange-text); transform: translateY(105%) rotate(8deg); transform-origin: left; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
   .sp-motion .sp-nav a:hover .sp-roll > span { transform: translateY(-105%) rotate(-8deg); }
   .sp-motion .sp-nav a:hover .sp-roll::after { transform: none; }
+
+  /* Moving text: the band springs up and straightens, the word under the mouse pops out */
+  .sp-motion .sp-marquee__band { transition: scale 0.55s cubic-bezier(0.2, 1.7, 0.4, 1), rotate 0.55s cubic-bezier(0.2, 1.7, 0.4, 1), box-shadow 0.4s; }
+  .sp-motion .sp-marquee__band:hover { scale: 1.5; rotate: 1deg; box-shadow: 0 18px 44px rgba(150, 50, 15, 0.38); }
+  .sp-motion .sp-marquee__set li { transition: scale 0.4s cubic-bezier(0.2, 1.9, 0.4, 1), color 0.25s, opacity 0.25s; }
+  .sp-motion .sp-marquee__band:hover li { opacity: 0.55; }
+  .sp-motion .sp-marquee__band li:hover { opacity: 1; scale: 1.11; color: #ffe3b8; }
+  .sp-motion .sp-marquee__band:hover svg { animation: sp-spin 2.5s linear infinite; }
 
   /* Buttons: color floods in from where the mouse enters, and the button leans toward it */
   .sp-motion .sp-btn { position: relative; overflow: hidden; isolation: isolate; translate: var(--mgx, 0) var(--mgy, 0); transition: translate 0.35s cubic-bezier(0.2, 1.4, 0.4, 1), transform 0.2s, box-shadow 0.2s, color 0.25s, scale 0.15s; }
@@ -610,9 +618,20 @@ button { font: inherit; }
   .sp-progress__sun svg { display: block; width: 100%; height: 100%; }
   .sp-motion .sp-cursor { position: fixed; left: 0; top: 0; z-index: 110; display: block; width: 34px; height: 34px; margin: -17px 0 0 -17px; color: var(--sp-orange); pointer-events: none; opacity: 0; will-change: transform; }
   .sp-motion .sp-cursor.is-on { opacity: 1; }
-  .sp-cursor svg { display: block; width: 100%; height: 100%; transition: scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); animation: sp-spin 6s linear infinite; }
-  .sp-cursor.is-link svg { scale: 1.2; animation-duration: 2s; }
-  .sp-cursor.is-down svg { scale: 0.8; }
+  .sp-cursor > svg { display: block; width: 100%; height: 100%; transition: scale 0.3s cubic-bezier(0.2, 1.5, 0.4, 1), opacity 0.2s; animation: sp-spin 6s linear infinite; }
+  .sp-cursor__ring, .sp-cursor__dot { position: absolute; left: 50%; top: 50%; border-radius: 50%; translate: -50% -50%; scale: 0; }
+  .sp-cursor__ring { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border: 2px solid var(--sp-orange); box-shadow: 0 0 0 1.5px rgba(255, 250, 244, 0.9), inset 0 0 0 1.5px rgba(255, 250, 244, 0.9); transition: scale 0.35s cubic-bezier(0.2, 1.5, 0.4, 1), width 0.3s, height 0.3s, background-color 0.25s; }
+  .sp-cursor__ring svg { width: 26px; height: 26px; opacity: 0; transform: translate(-8px, 8px); transition: opacity 0.2s, transform 0.3s; }
+  .sp-cursor.is-light { color: #fffaf4; }
+  .sp-cursor__dot { width: 7px; height: 7px; background: var(--sp-orange); box-shadow: 0 0 0 1.5px #fffaf4; transition: scale 0.25s; }
+  /* Links and buttons: a dot in a thin ring, so the words stay readable */
+  .sp-cursor.is-link > svg, .sp-cursor.is-card > svg { scale: 0; opacity: 0; }
+  .sp-cursor.is-link .sp-cursor__ring, .sp-cursor.is-link .sp-cursor__dot { scale: 1; }
+  /* Projects: a round badge with an arrow */
+  .sp-cursor.is-card .sp-cursor__ring { scale: 1; width: 66px; height: 66px; background: var(--sp-orange); }
+  .sp-cursor.is-card .sp-cursor__ring svg { opacity: 1; transform: none; }
+  .sp-cursor.is-down > svg, .sp-cursor.is-down .sp-cursor__ring { scale: 0.8; }
+  .sp-cursor.is-down:is(.is-link, .is-card) > svg { scale: 0; }
   .sp-sun-pointer, .sp-sun-pointer * { cursor: none !important; }
 
   /* Page color changes from section to section */

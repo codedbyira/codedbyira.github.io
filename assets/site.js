@@ -423,7 +423,7 @@
     sun.className = 'sp-cursor';
     sun.setAttribute('aria-hidden', 'true');
     const rays = '<path d="M32 5v9M32 50v9M5 32h9M50 32h9M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>';
-    sun.innerHTML = `<svg viewBox="0 0 64 64"><g stroke="#fffaf4" stroke-width="10" stroke-linecap="round" fill="#fffaf4">${rays}<circle cx="32" cy="32" r="11"/></g><g stroke="currentColor" stroke-width="5" stroke-linecap="round">${rays}</g><circle cx="32" cy="32" r="12" fill="currentColor"/></svg>`;
+    sun.innerHTML = `<svg viewBox="0 0 64 64"><g stroke="#fffaf4" stroke-width="10" stroke-linecap="round" fill="#fffaf4">${rays}<circle cx="32" cy="32" r="11"/></g><g stroke="currentColor" stroke-width="5" stroke-linecap="round">${rays}</g><circle cx="32" cy="32" r="12" fill="currentColor"/></svg><span class="sp-cursor__ring"><svg viewBox="0 0 24 24" fill="none" stroke="#fffaf4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sp-cursor__dot"></span>`;
     document.body.append(sun);
     const page = document.documentElement;
     const hide = () => {
@@ -436,7 +436,10 @@
       sun.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
       sun.classList.add('is-on');
       page.classList.add('sp-sun-pointer');
-      sun.classList.toggle('is-link', Boolean(event.target.closest?.('a, button')));
+      const card = event.target.closest?.('a.sp-card');
+      sun.classList.toggle('is-card', Boolean(card));
+      sun.classList.toggle('is-light', Boolean(event.target.closest?.('.sp-marquee__band')));
+      sun.classList.toggle('is-link', !card && Boolean(event.target.closest?.('a, button')));
     }, { passive: true });
     document.addEventListener('pointerdown', () => sun.classList.add('is-down'));
     document.addEventListener('pointerup', () => sun.classList.remove('is-down'));
