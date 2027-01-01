@@ -12,8 +12,30 @@
     "hero": {
       "type": "sp-hero",
       "settings": {
+        "eyebrow": "Shopify Developer",
+        "line1": "Shopify",
+        "line2": "Stores",
+        "line3": "That",
+        "script": "Shine",
+        "text": "Hi, I am Ira Gohel, a Shopify Developer with 4+ years of experience building responsive online stores, custom themes and sections that are fast, easy to use and simple to edit.",
+        "btn1": "View my work",
         "link1": "/#work",
-        "link2": "/#about"
+        "btn2": "About me",
+        "link2": "/#about",
+        "btn3": "Download resume",
+        "link3": "",
+        "image_style": "cutout",
+        "badge": "Creative\nwith\npurpose",
+        "show_deco": true,
+        "title_size": 116,
+        "title_size_m": 62,
+        "art_height": 720,
+        "art_height_m": 430,
+        "pink": "",
+        "orange": "",
+        "anchor": "home",
+        "pt": 0,
+        "ptm": 16
       }
     },
     "about": {
@@ -62,7 +84,19 @@
         "skill_4",
         "skill_5"
       ],
-      "settings": {}
+      "settings": {
+        "hi": "Hi, I'm Ira with new",
+        "role": "Shopify developer",
+        "text": "<p>I build Shopify themes and custom sections, and turn design concepts into production-ready stores with a strong focus on usability, responsiveness and performance. I also work with WordPress, Wix Studio and Figma.</p>",
+        "sign": "Ira",
+        "anchor": "about",
+        "panel_color": "",
+        "heading_color": "",
+        "pt": 0,
+        "pb": 12,
+        "ptm": 0,
+        "pbm": 8
+      }
     },
     "marquee": {
       "type": "sp-marquee",
@@ -120,7 +154,11 @@
         "item_7"
       ],
       "settings": {
-        "speed": 35
+        "speed": 35,
+        "bg": "",
+        "color": "",
+        "pt": 16,
+        "pb": 20
       }
     },
     "tools": {
@@ -156,7 +194,16 @@
         "group_2",
         "group_3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Tools & skills",
+        "anchor": "skills",
+        "panel_color": "",
+        "heading_color": "",
+        "pt": 8,
+        "pb": 12,
+        "ptm": 8,
+        "pbm": 8
+      }
     },
     "ai": {
       "type": "sp-ai",
@@ -249,7 +296,20 @@
         "use_10",
         "use_11"
       ],
-      "settings": {}
+      "settings": {
+        "label": "AI skills",
+        "heading": "I build smarter with AI",
+        "script": "every day",
+        "text": "<p>AI is part of my daily work. It helps me move from idea to finished Shopify section faster, while the design decisions and the final quality stay in my hands.</p>",
+        "chat_title": "My AI workflow",
+        "anchor": "ai",
+        "bg": "",
+        "color": "",
+        "pt": 8,
+        "pb": 12,
+        "ptm": 8,
+        "pbm": 8
+      }
     },
     "works": {
       "type": "sp-works",
@@ -257,97 +317,121 @@
         "project_1": {
           "type": "project",
           "settings": {
+            "fit": "full",
             "category": "Shopify",
             "title": "Mezlan",
             "subtitle": "Men's luxury footwear, USA",
-            "bg": "#FCDCC4",
             "link": "https://www.mezlan.com",
+            "text": "<ul><li>Designed responsive product listing and detail pages for a premium men's shoe brand with international shipping.</li><li>Built custom theme sections for collection filtering and a multi-currency country switcher.</li></ul>",
             "asset": "ira-work-mezlan.webp",
-            "text": "<ul><li>Designed responsive product listing and detail pages for a premium men's shoe brand with international shipping.</li><li>Built custom theme sections for collection filtering and a multi-currency country switcher.</li></ul>"
+            "bg": "#fcdcc4",
+            "title_color": "",
+            "text_color": ""
           }
         },
         "project_2": {
           "type": "project",
           "settings": {
+            "fit": "full",
             "category": "Shopify",
             "title": "Mezlan Warehouse",
             "subtitle": "Designer shoe outlet, USA",
-            "bg": "#FFDCD8",
             "link": "https://www.mezlanwarehouse.com",
+            "text": "<ul><li>Designed a sale-focused outlet version of the Mezlan brand with a UI adapted for discount browsing.</li><li>Optimized cart and checkout flows for higher conversion on clearance products.</li></ul>",
             "asset": "ira-work-mezlan-warehouse.webp",
-            "text": "<ul><li>Designed a sale-focused outlet version of the Mezlan brand with a UI adapted for discount browsing.</li><li>Optimized cart and checkout flows for higher conversion on clearance products.</li></ul>"
+            "bg": "#ffdcd8",
+            "title_color": "",
+            "text_color": ""
           }
         },
         "project_3": {
           "type": "project",
           "settings": {
+            "fit": "full",
             "category": "Shopify",
             "title": "Office Complete",
             "subtitle": "B2B office furniture, UK",
-            "bg": "#FFD08A",
             "link": "https://officecomplete.co.uk",
+            "text": "<ul><li>Designed a multi-category store for a UK office supplies retailer with VAT-clear pricing.</li><li>Built intuitive navigation for a large catalog of breakout, meeting room and desk furniture.</li></ul>",
             "asset": "ira-work-office-complete.webp",
-            "text": "<ul><li>Designed a multi-category store for a UK office supplies retailer with VAT-clear pricing.</li><li>Built intuitive navigation for a large catalog of breakout, meeting room and desk furniture.</li></ul>"
+            "bg": "#ffd08a",
+            "title_color": "",
+            "text_color": ""
           }
         },
         "project_4": {
           "type": "project",
           "settings": {
+            "fit": "full",
             "category": "Shopify",
             "title": "By Johnny",
             "subtitle": "Women's fashion, Australia",
-            "bg": "#FFE0DC",
             "link": "https://byjohnny.com.au/",
+            "text": "<ul><li>Designed collection pages and product cards for an Australian women's fashion brand with an editorial visual language.</li><li>Built mobile-first navigation and responsive category filtering for a large seasonal catalog.</li></ul>",
             "asset": "ira-work-by-johnny.webp",
-            "text": "<ul><li>Designed collection pages and product cards for an Australian women's fashion brand with an editorial visual language.</li><li>Built mobile-first navigation and responsive category filtering for a large seasonal catalog.</li></ul>"
+            "bg": "#ffe0dc",
+            "title_color": "",
+            "text_color": ""
           }
         },
         "project_5": {
           "type": "project",
           "settings": {
+            "fit": "full",
             "category": "Shopify",
             "title": "Marley Legacy",
             "subtitle": "Lifestyle accessories, Canada",
-            "bg": "#FFDCD8",
             "link": "https://marleylegacy.com/",
+            "text": "<ul><li>Designed an age-gated shopping experience with premium product presentation and launch promotion UI.</li><li>Implemented discount banner components and optimized the mobile checkout flow.</li></ul>",
             "asset": "ira-work-marley-legacy.webp",
-            "text": "<ul><li>Designed an age-gated shopping experience with premium product presentation and launch promotion UI.</li><li>Implemented discount banner components and optimized the mobile checkout flow.</li></ul>"
+            "bg": "#ffdcd8",
+            "title_color": "",
+            "text_color": ""
           }
         },
         "project_6": {
           "type": "project",
           "settings": {
+            "fit": "full",
             "category": "WordPress",
             "title": "MOX London",
             "subtitle": "Creative agency, UK",
-            "bg": "#FCDCC4",
             "link": "https://mox.staging.project-progress.net/home-page/",
+            "text": "<ul><li>Designed a bold editorial homepage with a full-screen video showreel for a London creative practice.</li><li>Built custom WordPress layouts with a mobile-first, performance-focused approach.</li></ul>",
             "asset": "ira-work-mox.webp",
-            "text": "<ul><li>Designed a bold editorial homepage with a full-screen video showreel for a London creative practice.</li><li>Built custom WordPress layouts with a mobile-first, performance-focused approach.</li></ul>"
+            "bg": "#fcdcc4",
+            "title_color": "",
+            "text_color": ""
           }
         },
         "project_7": {
           "type": "project",
           "settings": {
+            "fit": "full",
             "category": "Wix",
             "title": "CEA",
             "subtitle": "Construction Employers’ Association, USA",
-            "bg": "#FFD08A",
             "link": "https://www.cea-ca.org/",
+            "text": "<ul><li>Designed a multi-page informational site for a California construction industry association.</li><li>Structured content covering leadership, labor relations and member services.</li></ul>",
             "asset": "ira-work-cea.webp",
-            "text": "<ul><li>Designed a multi-page informational site for a California construction industry association.</li><li>Structured content covering leadership, labor relations and member services.</li></ul>"
+            "bg": "#ffd08a",
+            "title_color": "",
+            "text_color": ""
           }
         },
         "project_8": {
           "type": "project",
           "settings": {
+            "fit": "full",
             "category": "Wix",
             "title": "Yocan Canada",
             "subtitle": "Vaporizer store, Canada",
-            "bg": "#FFE0DC",
             "link": "https://www.yocanonline.ca/",
+            "text": "<ul><li>Designed product catalog pages for a brand with several sub-brand categories (Yocan Black, Red).</li><li>Created responsive Wix layouts for new arrivals and category navigation with a clean visual hierarchy.</li></ul>",
             "asset": "ira-work-yocan.webp",
-            "text": "<ul><li>Designed product catalog pages for a brand with several sub-brand categories (Yocan Black, Red).</li><li>Created responsive Wix layouts for new arrivals and category navigation with a clean visual hierarchy.</li></ul>"
+            "bg": "#ffe0dc",
+            "title_color": "",
+            "text_color": ""
           }
         }
       },
@@ -362,8 +446,19 @@
         "project_8"
       ],
       "settings": {
+        "heading": "My projects",
+        "link_label": "Start your project",
         "link": "/#contact",
-        "heading": "My projects"
+        "view_label": "View live",
+        "columns": 4,
+        "mobile": "swipe",
+        "anchor": "work",
+        "panel_color": "",
+        "heading_color": "",
+        "pt": 8,
+        "pb": 12,
+        "ptm": 8,
+        "pbm": 8
       }
     },
     "services": {
@@ -422,9 +517,9 @@
           "settings": {
             "number": "4+",
             "label": "Years of experience",
-            "bg": "#FCDFC8",
-            "number_color": "#F0481A",
-            "text_color": "#0F1524"
+            "bg": "#fcdfc8",
+            "number_color": "#f0481a",
+            "text_color": "#0f1524"
           }
         },
         "stat_8": {
@@ -432,9 +527,9 @@
           "settings": {
             "number": "8",
             "label": "Featured client projects",
-            "bg": "#FF7FA0",
-            "number_color": "#FFFFFF",
-            "text_color": "#0F1524"
+            "bg": "#ff7fa0",
+            "number_color": "#ffffff",
+            "text_color": "#0f1524"
           }
         },
         "stat_9": {
@@ -442,9 +537,9 @@
           "settings": {
             "number": "3",
             "label": "Website platforms",
-            "bg": "#FCDFC8",
-            "number_color": "#F0481A",
-            "text_color": "#0F1524"
+            "bg": "#fcdfc8",
+            "number_color": "#f0481a",
+            "text_color": "#0f1524"
           }
         },
         "stat_10": {
@@ -452,9 +547,9 @@
           "settings": {
             "number": "4",
             "label": "Client countries",
-            "bg": "#FFC27A",
-            "number_color": "#E03C10",
-            "text_color": "#0F1524"
+            "bg": "#ffc27a",
+            "number_color": "#e03c10",
+            "text_color": "#0f1524"
           }
         }
       },
@@ -470,7 +565,19 @@
         "stat_9",
         "stat_10"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "What I do",
+        "heading2": "Experience in numbers",
+        "show_star": true,
+        "anchor": "services",
+        "anchor2": "numbers",
+        "panel_color": "",
+        "heading_color": "",
+        "pt": 8,
+        "pb": 12,
+        "ptm": 8,
+        "pbm": 8
+      }
     },
     "experience": {
       "type": "sp-experience",
@@ -535,7 +642,17 @@
         "school_5",
         "school_6"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Work experience",
+        "heading2": "Education",
+        "anchor": "experience",
+        "panel_color": "",
+        "heading_color": "",
+        "pt": 8,
+        "pb": 12,
+        "ptm": 8,
+        "pbm": 8
+      }
     },
     "reviews": {
       "type": "sp-testimonials",
@@ -570,8 +687,17 @@
         "quote_2",
         "quote_3"
       ],
-      "settings": {},
-      "disabled": true
+      "disabled": true,
+      "settings": {
+        "heading": "Client love",
+        "show_heart": true,
+        "anchor": "reviews",
+        "heading_color": "",
+        "pt": 20,
+        "pb": 12,
+        "ptm": 16,
+        "pbm": 8
+      }
     },
     "cta": {
       "type": "sp-cta",
@@ -580,7 +706,8 @@
           "type": "contact",
           "settings": {
             "icon": "mail",
-            "text": "iragohel235@gmail.com"
+            "text": "iragohel235@gmail.com",
+            "link": ""
           }
         },
         "contact_2": {
@@ -603,7 +730,8 @@
           "type": "contact",
           "settings": {
             "icon": "pin",
-            "text": "Ahmedabad, Gujarat"
+            "text": "Ahmedabad, Gujarat",
+            "link": ""
           }
         }
       },
@@ -613,7 +741,23 @@
         "contact_3",
         "contact_4"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Let's build",
+        "script": "Something Amazing!",
+        "show_sun": true,
+        "show_deco": true,
+        "card_heading": "Have a project in mind?",
+        "card_text": "Tell me what you need and let's make it shine.",
+        "card_button": "Get in touch",
+        "card_link": "",
+        "card_color": "",
+        "card_text_color": "",
+        "anchor": "contact",
+        "pt": 36,
+        "pb": 48,
+        "ptm": 28,
+        "pbm": 36
+      }
     }
   },
   "order": [
