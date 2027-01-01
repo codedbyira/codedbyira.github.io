@@ -398,7 +398,7 @@
 }
 
 /* ---------- Moving text ---------- */
-.sp-marquee { overflow-x: clip; overflow-y: visible; z-index: 6; }
+.sp-marquee { overflow: hidden; }
 .sp-marquee__band { display: flex; width: 104%; margin-left: -2%; padding: 14px 0; background: var(--mq-bg, var(--sp-orange)); color: var(--mq-text, var(--sp-on-orange)); transform: rotate(-1deg); }
 .sp-marquee__set { display: flex; flex: none; }
 .sp-marquee__set li { display: flex; align-items: center; gap: 26px; padding-right: 26px; font-size: clamp(18px, 1.9vw, 26px); text-transform: uppercase; white-space: nowrap; }
@@ -494,11 +494,6 @@
   .sp-motion .sp-nav .sp-roll::after { content: attr(data-text); content: attr(data-text) / ''; position: absolute; left: 0; top: 0; color: var(--sp-orange-text); transform: translateY(105%) rotate(8deg); transform-origin: left; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
   .sp-motion .sp-nav a:hover .sp-roll > span { transform: translateY(-105%) rotate(-8deg); }
   .sp-motion .sp-nav a:hover .sp-roll::after { transform: none; }
-
-  /* Moving text: only the word under the mouse grows a little */
-  .sp-motion .sp-marquee__set li { transition: scale 0.4s cubic-bezier(0.2, 1.7, 0.4, 1), color 0.25s; }
-  .sp-motion .sp-marquee__set li:hover { scale: 1.12; color: #ffe3b8; }
-  .sp-motion .sp-marquee__set li:hover svg { animation: sp-spin 2.5s linear infinite; }
 
   /* Buttons: color floods in from where the mouse enters, and the button leans toward it */
   .sp-motion .sp-btn { position: relative; overflow: hidden; isolation: isolate; translate: var(--mgx, 0) var(--mgy, 0); transition: translate 0.35s cubic-bezier(0.2, 1.4, 0.4, 1), transform 0.2s, box-shadow 0.2s, color 0.25s, scale 0.15s; }
