@@ -608,12 +608,12 @@ button { font: inherit; }
   .sp-progress__bar { position: absolute; inset: 0; background: linear-gradient(90deg, var(--sp-pink), var(--sp-orange)); transform: scaleX(var(--p, 0)); transform-origin: left; }
   .sp-progress__sun { position: absolute; left: 0; top: -11px; width: 26px; height: 26px; color: var(--sp-orange); transform: translateX(calc(var(--p, 0) * (100vw - 30px))) rotate(calc(var(--p, 0) * 1440deg)); }
   .sp-progress__sun svg { display: block; width: 100%; height: 100%; }
-  .sp-motion .sp-cursor { position: fixed; left: 0; top: 0; z-index: 90; display: block; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: var(--sp-orange); pointer-events: none; opacity: 0; transition: opacity 0.25s, color 0.25s; }
-  .sp-cursor.is-on { opacity: 1; }
-  .sp-cursor svg { display: block; width: 100%; height: 100%; transition: scale 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); animation: sp-spin 7s linear infinite; }
-  .sp-cursor.is-link { color: var(--sp-pink); opacity: 0.7; }
-  .sp-cursor.is-link svg { scale: 2.1; }
-  .sp-cursor.is-card svg { scale: 1.5; }
+  .sp-motion .sp-cursor { position: fixed; left: 0; top: 0; z-index: 110; display: block; width: 34px; height: 34px; margin: -17px 0 0 -17px; color: var(--sp-orange); pointer-events: none; opacity: 0; will-change: transform; }
+  .sp-motion .sp-cursor.is-on { opacity: 1; }
+  .sp-cursor svg { display: block; width: 100%; height: 100%; transition: scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); animation: sp-spin 6s linear infinite; }
+  .sp-cursor.is-link svg { scale: 1.2; animation-duration: 2s; }
+  .sp-cursor.is-down svg { scale: 0.8; }
+  .sp-sun-pointer, .sp-sun-pointer * { cursor: none !important; }
 
   /* Page color changes from section to section */
   .sp-motion .sp-tint { position: fixed; inset: 0; z-index: -1; display: block; pointer-events: none; opacity: 0; transition: opacity 0.9s linear; will-change: opacity; }
